@@ -1,0 +1,127 @@
+.site .contact .sheet {
+  scroll-margin-top: 16px;
+  min-width: 0;
+}
+.site .contact :is(h1, .sheet):focus,
+.site .receipt h1:focus {
+  outline: none;
+}
+.site .contact h2,
+.site .receipt h2 {
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin-left: 0;
+}
+.site .sheet .switches button {
+  width: 42px;
+  height: 42px;
+}
+.site .sheet .chosen {
+  gap: 9px;
+  margin-bottom: 26px;
+}
+.site .sheet .chosen h2 {
+  font-size: 21px;
+}
+.site .sheet .c-step {
+  color: #565752;
+  margin-bottom: 16px;
+  font-size: 12px;
+  text-transform: none;
+}
+.site .sheet .fine.c-tip {
+  margin-top: 20px;
+}
+.site .sheet .fine.c-privacy {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1.4;
+  margin-top: 16px;
+}
+.site .sheet .c-privacy svg {
+  transform: translateY(2px);
+}
+.site .sheet fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.site .sheet .fields {
+  gap: 14px 16px;
+  margin-bottom: 16px;
+}
+.site .sheet input[aria-invalid='true'],
+.site .sheet textarea[aria-invalid='true'] {
+  border-color: #a72900;
+}
+.site .sheet .c-hint {
+  color: #a72900;
+  display: block;
+  font-weight: 470;
+  margin-top: 7px;
+  line-height: 1.4;
+}
+.site .sheet details {
+  border-block: 1px solid var(--rule);
+  margin-top: 20px;
+}
+.site .sheet summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  letter-spacing: -0.016em;
+  gap: 8px;
+  min-height: 50px;
+  cursor: pointer;
+}
+.site .sheet details[open] svg {
+  transform: rotate(180deg);
+}
+.site .sheet input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+}
+.site .contact-methods a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site .thread input {
+  max-width: 100%;
+}
+@media (min-width: 921px) {
+  .site .contact .fields label:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+  .site .contact {
+    padding-top: clamp(52px, 5vw, 92px);
+  }
+}
+@media (max-width: 740px) {
+  .site .sheet .switches {
+    gap: 5px;
+  }
+  .site .sheet .switches button {
+    height: 38px;
+    width: 38px;
+  }
+  .site .sheet .dates {
+    margin: 18px 0 24px;
+  }
+  .site .sheet .chosen h2,
+  .site .sheet .picker-nav h2 {
+    font-size: 19px;
+  }
+  .site .contact {
+    gap: 26px;
+  }
+  .site .contact .contact-methods:empty {
+    margin: 0;
+  }
+  .site .sheet .button {
+    width: 100%;
+  }
+}

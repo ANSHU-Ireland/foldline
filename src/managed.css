@@ -1,0 +1,199 @@
+.site .managed .detail-hero {
+  padding-block: clamp(48px, 5vw, 82px);
+}
+.managed .detail-hero .label {
+  margin-bottom: 20px;
+}
+.managed .detail-hero h1 {
+  max-width: 10em;
+}
+.managed .detail-hero p {
+  max-width: 26em;
+}
+.managed .section {
+  padding-block: clamp(56px, 5.6vw, 93px);
+}
+.ms-plans {
+  margin: clamp(28px, 4vw, 60px) 0 26px;
+  border-bottom: 1px solid var(--rule);
+}
+.ms-plans article {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) minmax(175px, auto);
+  gap: 5%;
+  padding: clamp(28px, 3.2vw, 50px) 0;
+  border-top: 1px solid var(--rule);
+}
+.site .ms-plans h3 {
+  font-size: clamp(32px, 2.8vw, 46px);
+  letter-spacing: -0.058em;
+}
+.ms-price {
+  font-size: clamp(21px, 2vw, 30px);
+  letter-spacing: -0.042em;
+  font-weight: 535;
+  margin: 10px 0 6px;
+}
+.ms-price small {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  font-weight: 440;
+}
+.ms-scope {
+  line-height: 1.48;
+  font-size: clamp(16px, 1.2vw, 19px);
+  font-weight: 585;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+.ms-terms,
+.ms-grid {
+  display: grid;
+  grid-template-columns: 46% 48%;
+  justify-content: space-between;
+  align-items: start;
+}
+.site .ms-terms p {
+  font-size: clamp(14px, 1.08vw, 17px);
+}
+.ms-terms b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.ms-links {
+  display: flex;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.ms-grid {
+  margin: 40px 0 32px;
+}
+.ms-inputs label,
+.ms-result dl > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 0;
+  border-block-end: 1px solid var(--rule);
+  font-weight: 505;
+  letter-spacing: -0.023em;
+}
+.ms-inputs input,
+.ms-inputs select {
+  min-width: 0;
+  width: 130px;
+  background: white;
+  padding: 11px 9px;
+  border-radius: 6px;
+  border: 1px solid #9fa099;
+  font-weight: 450;
+}
+.ms-inputs small {
+  width: 100%;
+  color: #962e00;
+}
+.ms-inputs input[aria-invalid='true'] {
+  border-color: #962e00;
+}
+.ms-inputs p {
+  margin: 16px 0 12px;
+}
+.ms-result {
+  background: #eeeee9;
+  padding: clamp(21px, 3.2vw, 48px);
+  overflow-wrap: anywhere;
+}
+.ms-result .mono {
+  color: #a23100;
+}
+.ms-result dl {
+  margin: 20px 0 28px;
+}
+.ms-result dl > div {
+  font-size: clamp(15px, 1.17vw, 18px);
+}
+.ms-result dt {
+  color: var(--muted);
+  font-weight: 430;
+}
+.ms-result dd {
+  margin: 0;
+  font-weight: 590;
+  font-variant-numeric: tabular-nums;
+}
+.ms-result p {
+  margin: 12px 0 20px;
+}
+.ms-method {
+  border-top: 1px solid var(--rule);
+  padding-top: 30px;
+}
+.ms-method p {
+  margin-top: 12px;
+  max-width: 51em;
+}
+.ms-call p {
+  font-size: clamp(16px, 1.25vw, 20px);
+  margin-bottom: 20px;
+}
+.ms-call h2 {
+  max-width: 10em;
+}
+@media (max-width: 920px) {
+  .ms-plans article {
+    grid-template-columns: 42% 1fr;
+    gap: 20px 5%;
+    align-items: start;
+  }
+  .ms-plans article > div:nth-child(2) {
+    grid-area: 1 / 2 / span 2;
+  }
+  .ms-plans .button {
+    justify-self: start;
+  }
+  .ms-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+  }
+  .ms-inputs input,
+  .ms-inputs select {
+    width: 110px;
+  }
+}
+@media (max-width: 740px) {
+  .ms-terms,
+  .ms-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .ms-grid {
+    margin-top: 20px;
+    gap: 32px;
+  }
+  .ms-call {
+    gap: 20px;
+  }
+  .managed .detail-hero img {
+    width: min(78%, 330px);
+  }
+  .ms-plans article {
+    grid-template-columns: 1fr;
+  }
+  .ms-plans article > div:nth-child(2) {
+    grid-area: auto;
+  }
+}
+@media (max-width: 370px) {
+  .ms-inputs label {
+    font-size: 14px;
+  }
+  .ms-inputs select,
+  .ms-inputs input {
+    width: 103px;
+    font-size: 16px;
+  }
+}

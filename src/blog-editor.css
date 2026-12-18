@@ -1,0 +1,179 @@
+.portal .be-blog {
+  .p-heading,
+  .p-heading .p-row {
+    flex-wrap: wrap;
+  }
+  .p-heading h1:focus {
+    outline: none;
+  }
+  .be-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 22px var(--p-pad);
+    border-top: 1px solid var(--p-line);
+    gap: 25px;
+  }
+  .be-entry:hover {
+    background: #f6f5f0;
+  }
+  .be-entry strong {
+    display: block;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+    margin-top: 5px;
+  }
+  .be-entry span:last-child {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+  &.be-editor {
+    max-width: 880px;
+    margin-inline: auto;
+  }
+  fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .be-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .be-block {
+    padding-block: 20px;
+    border-top: 1px solid var(--p-line);
+  }
+  .be-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .be-fields label {
+    margin-top: 16px;
+    min-width: 0;
+  }
+  .be-fields input[readonly] {
+    background: #f4f4f2;
+    color: #555650;
+  }
+  .be-fields textarea {
+    line-height: 1.55;
+  }
+  .be-fields :is(input, textarea, button) {
+    scroll-margin-bottom: 175px;
+  }
+  .be-fields small {
+    display: block;
+    margin-top: 8px;
+  }
+  .be-preview h2 {
+    margin-block: 18px 10px;
+    font-size: clamp(28px, 4vw, 47px);
+    text-wrap: balance;
+  }
+  .be-preview p {
+    font-size: 17px;
+    white-space: pre-line;
+    line-height: 1.64;
+  }
+  .be-preview h3 {
+    margin-top: 28px;
+    font-size: 22px;
+  }
+  .be-preview aside {
+    padding: 8px 20px;
+    background: #fff0e6;
+  }
+  .be-preview aside h3 {
+    margin-top: 10px;
+  }
+  .be-preview a {
+    display: block;
+    margin-top: 10px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  footer {
+    position: sticky;
+    bottom: 0;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    box-shadow: 0 -8px 20px #00000006;
+  }
+  footer p {
+    margin: 0;
+  }
+  .be-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .be-tools .p-text {
+    min-height: 40px;
+  }
+}
+@media (max-width: 860px) {
+  .portal .p-header nav[aria-label='Admin'] button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 540px) {
+  .portal .p-header nav[aria-label='Admin'] {
+    gap: 2px;
+  }
+  .portal .p-header nav[aria-label='Admin'] button {
+    padding-inline: 5px;
+    min-height: 42px;
+  }
+  .portal .be-blog {
+    .be-entry {
+      align-items: start;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .be-entry span:last-child {
+      justify-content: space-between;
+      width: 100%;
+    }
+    .be-split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .be-tools {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .be-tools .p-button {
+      font-size: 13px;
+      padding: 8px;
+      min-height: 40px;
+    }
+    .be-tools .p-button:last-child:nth-child(odd) {
+      grid-column: 1/-1;
+    }
+    footer {
+      padding: 12px 14px;
+      gap: 6px;
+    }
+  }
+}
+@media (max-width: 450px) {
+  .portal .p-header nav[aria-label='Admin'] svg {
+    display: none;
+  }
+}

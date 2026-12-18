@@ -1,0 +1,44 @@
+name: foldline
+services:
+  web:
+    image: foldline:local
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3000"
+      DATA_DIR: /var/lib/foldline
+      BACKUP_DIR: /var/backups/foldline
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Supply the canonical HTTPS origin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Supply a unique password from the host secret store}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
+      TEAM_ALERTS: ${TEAM_ALERTS:-false}
+      ALERT_FROM: ${ALERT_FROM:-}
+      ALERT_TO: ${ALERT_TO:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+    volumes:
+      - live:/var/lib/foldline
+      - snapshots:/var/backups/foldline
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    pids_limit: 96
+    stop_grace_period: 35s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  live:
+    name: ${FOLDLINE_VOLUME:-foldline-live}
+  snapshots:
+    name: ${FOLDLINE_BACKUP_VOLUME:-foldline-snapshots}
