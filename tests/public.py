@@ -266,14 +266,17 @@ class Audit:
         self.open('/')
         first = p.locator('.sculpture').get_attribute('src')
         slides = []
-        for _ in range(3):
-            click(p, 'Next sculpture')
+        for demo in ("delivery", "job", "order"):
+            galleryLink = p.locator(".gallery figcaption a").get_attribute("href")
+            self.case("Discovery", "Start the corresponding " + demo + " demo from the gallery",
+                      "Link selects the pictured job", galleryLink == "/demo?example=" + demo, galleryLink)
+            click(p, 'Next example')
             image = p.locator('.sculpture')
             image.evaluate('img=>img.decode()')
             slides.append(image.get_attribute('src'))
         self.case('Discovery', 'Explore the visual examples',
                   'Three distinct images load and wrap to the start', len(set(slides)) == 3 and slides[-1] == first, str(slides))
-        click(p, 'Previous sculpture')
+        click(p, 'Previous example')
         self.case('Discovery', 'Go back from the first visual', 'Previous wraps to the last image',
                   p.locator('.sculpture').get_attribute('src') == slides[-2], p.locator('.sculpture').get_attribute('src'))
         for i, url in enumerate(SERVICES):

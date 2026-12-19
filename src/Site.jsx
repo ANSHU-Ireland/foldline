@@ -14,7 +14,8 @@ import {
 import xero from 'simple-icons/icons/xero.svg?inline'
 import shopify from 'simple-icons/icons/shopify.svg?inline'
 import Brand from './Brand'
-import { services, sectors, tiers, processSteps, answerFields } from './content'
+import { buyers } from './buyers'
+import { services, sectors, tiers, processSteps, answerFields, networkFields } from './content'
 import Contact from './Contact'
 import { Managed } from './Managed'
 import { Demo, DemoIntro } from './Demo'
@@ -132,50 +133,101 @@ function Header() {
     </header>
   )
 }
+const slides = [
+  {
+    art: 'scanner',
+    label: 'Delivery docket',
+    demo: 'delivery',
+    alt: 'A sample docket for 10 of 12 packs and a draft invoice for €450.',
+  },
+  {
+    art: 'clipboard',
+    label: 'Job sheet',
+    demo: 'job',
+    alt: 'A job sheet for a Galway call-out, two hours of labour and parts.',
+  },
+  {
+    art: 'inbox',
+    label: 'Order email',
+    demo: 'order',
+    alt: 'An order for Thursday with a question about the pack size.',
+  },
+]
 function Gallery() {
   const [index, setIndex] = useState(0)
-  const slides = [
-    { art: 18, label: 'Automation', alt: 'A continuous looping fold of ribbed orange metal' },
-    { art: 9, label: 'Custom software', alt: 'Thin square orange plates twisting into a tower' },
-    { art: 12, label: 'Applied AI', alt: 'An interwoven orange trefoil knot' },
-  ]
   const slide = slides[index]
   const x = useRef(null)
+  const step = (delta) => setIndex((n) => (n + delta + slides.length) % slides.length)
   return (
     <figure
       className="gallery"
-      aria-label="Foldline sculptural studies"
+      aria-label="Interactive examples"
       onTouchStart={(e) => {
         x.current = e.touches[0].clientX
       }}
       onTouchEnd={(e) => {
         const distance = e.changedTouches[0].clientX - x.current
-        if (Math.abs(distance) > 55) setIndex((index + (distance > 0 ? 2 : 1)) % 3)
+        if (Math.abs(distance) > 55) step(distance > 0 ? -1 : 1)
       }}
     >
       <div className="plate">
         <img
           key={slide.art}
-          className={'sculpture study' + slide.art}
+          className={'sculpture study-' + slide.art}
           src={'/art/' + slide.art + '.webp'}
+          width="1200"
+          height="1200"
           fetchPriority="high"
           alt={slide.alt}
         />
       </div>
       <figcaption>
-        <span className="mono" aria-live="polite">
-          Fig. 0{index + 1} <i /> {slide.label}
+        <span aria-live="polite" aria-atomic="true">
+          <a
+            className="mono"
+            href={'/demo?example=' + slide.demo}
+            aria-label={'Try the ' + slide.label.toLowerCase() + ' example'}
+          >
+            <span>0{index + 1} / 03</span> <i /> {slide.label} <ArrowUpRight size={15} />
+          </a>
         </span>
         <span className="switches">
-          <button aria-label="Previous sculpture" onClick={() => setIndex((index + 2) % 3)}>
+          <button aria-label="Previous example" onClick={() => step(-1)}>
             <ArrowLeft size={17} />
           </button>
-          <button aria-label="Next sculpture" onClick={() => setIndex((index + 1) % 3)}>
+          <button aria-label="Next example" onClick={() => step(1)}>
             <ArrowRight size={17} />
           </button>
         </span>
       </figcaption>
     </figure>
+  )
+}
+const workplaces = (s) => [...new Set(networkFields.map(([key]) => s[key]).filter(Boolean))]
+function Network({ settings }) {
+  const names = workplaces(settings)
+  if (!names.length) return null
+  return (
+    <aside className="experience" aria-label="Engineering experience">
+      <div className="wrap">
+        <div className="origins">
+          <p>
+            Engineers in our network
+            <br /> have worked at
+          </p>
+        </div>
+        <ul>
+          {names.map((name) => (
+            <li key={name} data-employer={name}>
+              {name}
+            </li>
+          ))}
+        </ul>
+        <a href="/about#team">
+          How we staff projects <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </aside>
   )
 }
 function Tools() {
@@ -216,7 +268,8 @@ function Tools() {
     </div>
   )
 }
-function Hero({ settings: { headline, intro, availability } }) {
+function Hero({ settings }) {
+  const { headline, intro, availability } = settings
   const hasDot = headline.endsWith('.')
   return (
     <>
@@ -252,7 +305,7 @@ function Hero({ settings: { headline, intro, availability } }) {
         </div>
         <Gallery />
       </section>
-      <Tools />
+      <Network settings={settings} />
     </>
   )
 }
@@ -513,6 +566,46 @@ function Footer({ settings: s }) {
     </footer>
   )
 }
+function BuyerAnswer({ item, settings }) {
+  const guide = buyers[item.slug]
+  const article = settings.posts.find((post) => post.slug === guide.article)
+  const price = money(settings[tiers[item.tier].key])
+  const scope = [
+    'A Foldline workflow review costs ' + price + ' ex VAT.',
+    'Foldline automates a single task from ' + price + ' ex VAT.',
+    'A custom software project with Foldline starts at ' + price + ' ex VAT.',
+  ]
+  return (
+    <section className="wrap section buyer-guide">
+      <Label>Before you commit</Label>
+      <div className="section-grid">
+        <h2>
+          {guide.question.slice(0, -1)}
+          <em>?</em>
+        </h2>
+        <div>
+          <h3>{guide.test}</h3>
+          <p>{guide.answer}</p>
+          <a className="textlink" href={guide.link}>
+            {guide.action} <ArrowRight size={17} />
+          </a>
+          <h3>Project cost</h3>
+          <p>
+            <strong>{scope[item.tier]}</strong> {guide.scope}
+          </p>
+          {article && (
+            <div className="read-next">
+              <span className="mono">Related reading</span>
+              <a href={'/blog/' + article.slug}>
+                {article.title} <ArrowUpRight size={18} />
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
 function Example({ item, settings }) {
   const parent = services.includes(item) ? 'Services' : 'Industries'
   const plan = tiers[item.tier]
@@ -548,7 +641,7 @@ function Example({ item, settings }) {
             </a>
           </div>
         </div>
-        <img src={'/art/' + item.art + '.webp'} alt="" />
+        <img src={'/art/' + item.art + '.webp'} width="1200" height="1200" alt="" />
       </section>
       <section className="wrap section">
         <Label>Example project</Label>
@@ -572,24 +665,79 @@ function Example({ item, settings }) {
           </div>
         </div>
       </section>
+      <BuyerAnswer item={item} settings={settings} />
     </>
   )
 }
 function About({ settings }) {
+  const firms = workplaces(settings)
+  const names = new Intl.ListFormat('en-IE').format(firms)
   return (
     <>
       <section className="wrap detail-hero">
         <div>
           <Label>About Foldline</Label>
           <h1>
-            Built in Ireland<em>.</em>
+            Who you’ll work with<em>.</em>
           </h1>
           <p>{settings.about}</p>
           <a className="button black" href="/contact">
             Get in touch <ArrowUpRight size={18} />
           </a>
         </div>
-        <img alt="" src="/art/12.webp" />
+        <img alt="" src="/art/emblem.webp" width="1200" height="1200" />
+      </section>
+      <section id="team" className="wrap section team-section">
+        <Label>Project team</Label>
+        <div className="section-grid">
+          <div>
+            <h2>
+              One person to call<em>.</em>
+            </h2>
+            <p className="lead">
+              Before you sign, we’ll name the person responsible for delivery and introduce the engineers
+              proposed for your project.
+            </p>
+            <a className="textlink" href="/book">
+              Arrange an introduction <ArrowUpRight size={17} />
+            </a>
+          </div>
+          <div className="team-details">
+            {settings['network-lead'] && settings['network-bio'] && (
+              <div>
+                <h3>{settings['network-lead']}</h3>
+                <p>{settings['network-bio']}</p>
+              </div>
+            )}
+            {names && (
+              <div>
+                <h3>Independent engineering network</h3>
+                <p>
+                  Engineers with experience at {names} have offered to work on Foldline projects in a personal
+                  capacity. Their involvement depends on the work and their availability. These companies have
+                  no role in the project and do not endorse Foldline.
+                </p>
+              </div>
+            )}
+            <div>
+              <h3>Who can see your data?</h3>
+              <p>
+                We start with sample records. Before anyone works with live data, we agree who needs access,
+                where they work, what they can see and when we’ll remove access.
+              </p>
+            </div>
+            <div>
+              <h3>What goes in the quote?</h3>
+              <p>
+                You get the fee, software costs, milestones and a list of checks your team can run before
+                accepting the work. We agree any extra cost with you in writing.
+              </p>
+              <a className="textlink" href="/#pricing">
+                See project prices <ArrowRight size={17} />
+              </a>
+            </div>
+          </div>
+        </div>
       </section>
       <Process />
     </>
@@ -670,6 +818,7 @@ export function PublicSite({ path, search, settings: s }) {
             <Hero settings={s} />
             <DemoIntro />
             <Services settings={s} />
+            <Tools />
             <Industries settings={s} />
             <Process />
             <Pricing settings={s} />

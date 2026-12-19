@@ -8,9 +8,10 @@ import { today, addDays, availableSlots, appointmentLabel } from './appointments
 import { notifyTeam } from './alerts.mjs'
 import { createSales } from './sales.mjs'
 import { createBlog, BlogError } from './blog.mjs'
+import { buyers } from './src/buyers.js'
 import { articles } from './src/articles.js'
-import { render, routes, rss } from './render/render.js'
-import { copyGroups } from './src/content.js'
+import { render, routes, rss, sitemap } from './render/render.js'
+import { copyGroups, optionalCopy } from './src/content.js'
 import initial from './settings.json' with { type: 'json' }
 
 const copy = copyGroups.flatMap((group) => group[2])
@@ -26,6 +27,31 @@ if (
   throw Error('PUBLIC_ORIGIN must be a site origin without credentials or a path.')
 }
 const origin = publicUrl?.origin || null
+// Only an explicitly configured production site can be indexed. Neither a Host
+// header nor a preview URL should become Foldline's canonical address.
+const indexable =
+  process.env.NODE_ENV === 'production' &&
+  publicUrl?.protocol === 'https:' &&
+  (process.env.SEARCH_INDEXING ?? 'true') === 'true'
+const robots = indexable
+  ? [
+      'User-agent: Googlebot',
+      'User-agent: OAI-SearchBot',
+      'User-agent: ChatGPT-User',
+      'User-agent: *',
+      'Disallow: /api/',
+      'Disallow: /admin',
+      'Disallow: /client',
+      'Allow: /',
+      '',
+      // OpenAI's model-training crawler is distinct from ChatGPT Search.
+      'User-agent: GPTBot',
+      'Disallow: /',
+      '',
+      'Sitemap: ' + origin + '/sitemap.xml',
+      '',
+    ].join('\n')
+  : 'User-agent: *\nDisallow: /\n'
 if (
   process.env.NODE_ENV === 'production' &&
   (publicUrl?.protocol !== 'https:' || !process.env.ADMIN_PASSWORD?.trim() || !process.env.DATA_DIR)
@@ -172,7 +198,7 @@ function saveSettings(changes) {
   const save = db.prepare('INSERT OR REPLACE INTO settings(key,value) VALUES (?,?)')
   for (const [key, value] of Object.entries(changes)) {
     check(Object.hasOwn(defaults, key), 'Unknown setting.')
-    save.run(key, field(key, value, defaults[key] !== ''))
+    save.run(key, field(key, value, defaults[key] !== '' && !optionalCopy(key)))
   }
   return settings()
 }
@@ -554,10 +580,7 @@ function serve(req, res, path) {
   check(['GET', 'HEAD'].includes(req.method), 'Unsupported method.', 405)
   if (path === '/robots.txt') {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8')
-    return res.end(
-      'User-agent: *\nDisallow: /api/\nDisallow: /admin\nDisallow: /client\n' +
-        (origin ? 'Sitemap: ' + origin + '/sitemap.xml\n' : ''),
-    )
+    return res.end(robots)
   }
   if (path === '/feed.xml') {
     const host = req.headers.host || 'localhost'
@@ -569,32 +592,34 @@ function serve(req, res, path) {
   }
   if (path === '/sitemap.xml' && origin) {
     res.setHeader('Content-Type', 'application/xml; charset=utf-8')
-    return res.end(
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-        routes
-          .concat(blog.published().map((p) => '/blog/' + p.slug))
-          .map((p) => '<url><loc>' + origin + p + '</loc></url>')
-          .join('') +
-        '</urlset>',
-    )
+    return res.end(sitemap(origin, blog.published()))
   }
   // Serve crawlable public HTML using the same settings snapshot as the browser.
   const route = extname(path) === '' || path === '/index.html'
   const portal = /^\/(client|admin)(\/|$)/.test(path)
   if (route && !portal) {
-    if (path === '/index.html') {
-      res.writeHead(308, { Location: '/' })
+    const search = new URL(req.url, 'http://localhost').search
+    const clean = path === '/index.html' ? '/' : path.replace(/\/+$/, '') || '/'
+    if (clean !== path && (routes.includes(clean) || /^\/blog\/[a-z0-9-]+$/.test(clean))) {
+      res.writeHead(308, { Location: clean + search })
       return res.end()
     }
     const template = readFileSync(join(dist, 'index.html'), 'utf8')
+    const related = /^\/(?:services|industries)\//.test(path) ? buyers[path.split('/')[2]]?.article : null
     const { html, status } = render(
       template,
       path,
-      new URL(req.url, 'http://localhost').search,
+      search,
       settings(),
       origin,
-      path === '/' || path === '/blog' || path.startsWith('/blog/') ? blog.published() : [],
+      related
+        ? blog.published().filter((post) => post.slug === related)
+        : path === '/' || path === '/blog' || path.startsWith('/blog/')
+          ? blog.published()
+          : [],
+      indexable,
     )
+    if (status !== 200) res.setHeader('X-Robots-Tag', 'noindex, nofollow')
     res.writeHead(status, { 'Content-Type': types['.html'], 'Content-Length': Buffer.byteLength(html) })
     return res.end(req.method === 'HEAD' ? undefined : html)
   }
@@ -607,6 +632,8 @@ function serve(req, res, path) {
   res.setHeader('Content-Length', info.size)
   if (path.startsWith('/assets/') && !route)
     res.setHeader('Cache-Control', 'public,max-age=31536000,immutable')
+  if (/^\/(art\/[a-z0-9-]+\.webp|mark\.svg)$/.test(path))
+    res.setHeader('Cache-Control', 'public,max-age=3600')
   if (req.method === 'HEAD') return res.end()
   const stream = createReadStream(file)
   stream.on('error', () => res.destroy())
@@ -619,6 +646,7 @@ const csp =
   (origin ? "; frame-ancestors 'none'" : '')
 const server = createServer({ requestTimeout: 30000, headersTimeout: 15000 }, async (req, res) => {
   res.setHeader('Cache-Control', 'no-store')
+  if (!indexable) res.setHeader('X-Robots-Tag', 'noindex, nofollow')
   res.setHeader('X-Content-Type-Options', 'nosniff')
   res.setHeader('Content-Security-Policy', csp)
   res.setHeader('Referrer-Policy', 'same-origin')
@@ -635,10 +663,12 @@ const server = createServer({ requestTimeout: 30000, headersTimeout: 15000 }, as
       throw new HttpError(400, 'Invalid URL.')
     }
     if (!path.startsWith('/api/')) return serve(req, res, path)
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow')
     res.setHeader('Content-Type', 'application/json; charset=utf-8')
     res.end(JSON.stringify(await api(req, res, path)))
   } catch (error) {
     const expected = error instanceof HttpError || error instanceof BlogError
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow')
     if (!expected) console.error(error.name, error.code || 'Unexpected request failure')
     res.writeHead(expected ? error.status : 500, { 'Content-Type': 'application/json; charset=utf-8' })
     res.end(JSON.stringify({ error: expected ? error.message : 'Something went wrong. Please try again.' }))

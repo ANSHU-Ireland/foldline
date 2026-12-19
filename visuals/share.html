@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-IE">
+<meta charset="utf-8">
+<title>Foldline | Search and social preview</title>
+<style>
+@font-face {
+ font-family: Inter;
+ src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
+ font-weight: 100 900;
+}
+* {box-sizing:border-box}
+body {
+ margin:0;
+ width:1200px;
+ height:630px;
+ color:#171814;
+ background:#f8f8f6;
+ font-family:Inter,Arial,sans-serif;
+ padding:61px;
+ position:relative;
+ overflow:hidden;
+}
+header {
+ display:flex;
+ gap:12px;
+ font-size:42px;
+ font-weight:665;
+ align-items:center;
+ line-height:1;
+ letter-spacing:-.055em;
+}
+header img { width:48px }
+h1 {
+ margin:73px 0 0 -4px;
+ font-size:86px;
+ font-weight:560;
+ line-height:1.04;
+ letter-spacing:-.064em;
+}
+b { color:#ff5617; font-weight:inherit }
+p { font-size:25px; letter-spacing:-.03em; margin:40px 0 0; color:#51524e }
+figure {
+ width:550px;
+ height:550px;
+ position:absolute;
+ right:29px;
+ top:31px;
+ margin:0;
+}
+figure img { width:100%; position:absolute }
+figure::before {
+ content:'';
+ position:absolute;
+ inset:-25px;
+ mask-image:radial-gradient(ellipse,#0008 40%,transparent 73%);
+ background:radial-gradient(#9b9b93 .9px, transparent 1.1px) center/18px 18px;
+}
+figure::after {
+ content:'';
+ position:absolute;
+ height:10%;
+ width:75%;
+ left:14%;
+ bottom:8%;
+ transform:rotate(5deg);
+ border-radius:50%;
+ background:#46352632;
+ filter:blur(15px);
+ z-index:-1;
+}
+</style>
+<body>
+<header><img alt="" src="../public/mark.svg">Foldline</header>
+<h1>AI &amp; software<br>built for Irish<br>businesses<b>.</b></h1>
+<p>Workflow automation and custom software</p>
+<figure><img src="../public/art/scanner.webp" alt="Foldline’s orange desktop scanner checking a sample delivery docket."></figure>
+</body>
+</html>

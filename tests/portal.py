@@ -41,9 +41,9 @@ def exercise(browser, origin, password):
         page.set_default_timeout(7000)
 
     visitor.goto("/")
-    button(visitor, "Next sculpture").click()
-    expect(visitor.locator(".sculpture")).to_have_attribute("src", "/art/9.webp")
-    button(visitor, "Previous sculpture").click()
+    button(visitor, "Next example").click()
+    expect(visitor.locator(".sculpture")).to_have_attribute("src", "/art/clipboard.webp")
+    button(visitor, "Previous example").click()
     visitor.get_by_role("link", name="Discuss automation", exact=True).click()
     button(visitor, "Later dates").click()
     button(visitor, "Earlier dates").click()
@@ -165,6 +165,9 @@ def exercise(browser, origin, password):
     expect(team.get_by_text("No call scheduled")).to_be_visible()
     button(team, "Website").click()
     team.get_by_label("Contact email").fill("hello@example.com")
+    team.get_by_label("Workplace 1").fill("")
+    team.locator('[name="network-lead"]').fill("Sample project lead")
+    team.locator('[name="network-bio"]').fill("Runs workshops with the dispatch team.")
     team.get_by_label("Workflow review (€)").fill("495")
     team.locator('[name="answer-tools"]').fill("Our editable answer.")
     team.locator('[name="summary-workflow-automation"]').fill("Our editable service.")
@@ -172,6 +175,10 @@ def exercise(browser, origin, password):
     expect(team.get_by_text("Changes published.")).to_be_visible()
     settings = visitor.request.get("/api/settings").json()
     assert settings["reviewPrice"] == "495" and settings["email"] == "hello@example.com"
+    assert settings["network-0"] == ""
+    about = visitor.request.get("/about").text()
+    assert "Sample project lead" in about and "Runs workshops" in about and "at Meta," not in about
+    assert 'data-employer="Meta"' not in visitor.request.get("/").text()
     check_mobile(team)
 
     button(team, "Blog").click()

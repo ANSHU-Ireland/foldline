@@ -1,6 +1,14 @@
 # Foldline
 
-Foldline is a proposed Irish consultancy for AI implementation, workflow automation, integration and custom software. The name describes how separate steps in a business process can meet along a single line. The folded F and three Blender studies carry that idea through the website.
+Foldline is a proposed Irish consultancy for AI implementation, workflow automation, integration and custom software. The name describes how separate steps in a business process can meet along a single line. The folded F appears on an illustrated docket scanner, service clipboard and order envelope. Each leads to the matching sample job.
+
+## Branding and search · 19 December 2026
+
+The homepage links three physical examples to working software simulations. The hardware is illustrative. Seven service and industry guides answer buyer questions using the live fees. Their related reading links appear while the selected articles are published. Use `src/buyers.js` to update the examples.
+
+- Under **Admin → Website → Engineering network**, confirm individual experience, availability and consent before using an employer name. The initial text reflects the founder’s description of prospective contributors. Clear any unsupported field. Clearing all four removes the strip and the employer paragraph. The optional project lead appears on `/about#team` once both name and bio are filled. Treat these fields as public.
+- See [Search and launch checks](SEARCH.md) before going live. Keep the staging switch off. The production server can publish canonical URLs, sharing cards and structured data with the real business origin. The public search policy allows Googlebot and OAI-SearchBot and excludes GPTBot separately. Approval by a search service and search positions cannot be predicted.
+- [Current security record](SECURITY.md) links to the latest automated results in `evidence/brand/` in the ZIP. Earlier release evidence and the original usability workbook are preserved. [Mobile screenshot](evidence/brand/home390.png) · [About](evidence/brand/about.png) · [Pricing example](evidence/brand/example.png) · [Blog](evidence/brand/blog.png)
 
 ## Sales release · 18 December 2026
 
@@ -8,7 +16,7 @@ Open `/managed` to see the recurring service offer and cost comparison. Sign in 
 
 - [Sales strategy](SALES-STRATEGY.md) and the release pack’s **Foldline-Sales-Strategy.pdf** and **Foldline-ARR.xlsx** describe the assumptions behind the December 2027 stretch target. The pipeline starts empty. No signed customers are assumed in the product.
 - Read [Company data](LEAD-SOURCES.md), [Privacy](SALES-PRIVACY.md) and [Sales operations](BACKEND.md) before using personal data.
-- Use [Operations](OPERATIONS.md) for private GitHub setup, hosting, alerts, backups and recovery. [Security and acceptance](SECURITY.md) covers the current checks. The original UAT report below records the earlier website release. The latest evidence is under `evidence/sales/` in the ZIP.
+- Use [Operations](OPERATIONS.md) for private GitHub setup, hosting, alerts, backups and recovery. [Security and acceptance](SECURITY.md) covers the current checks. The original UAT report below records the earlier website release. That sales release’s evidence is under `evidence/sales/` in the ZIP.
 - The release ZIP includes an offline Git bundle for the private repository. On a trusted workstation run `git clone Foldline-source.bundle foldline-platform` and then `git -C foldline-platform remote remove origin`. Review the initial commit, then follow Operations from the private remote setup. Skip Git initialisation and the first commit if using the bundle. This bundle contains source and setup documentation. The full ZIP also includes the reports and evidence. No account or remote was created.
 
 ## Release pack
@@ -74,10 +82,19 @@ The research covers the public sales process. The software, artwork and copy are
 
 `public/mark.svg` is the scalable F. The primary colours are orange #FF5617, ink #171814 and paper #F8F8F6. Headings and body text use Inter. Fine labels use IBM Plex Mono.
 
-| Gallery | Blender 4.3 scene | Web render |
+| Example | Blender 4.3 scene | Web render |
 | --- | --- | --- |
-| Automation | visuals/Foldline18.blend | public/art/18.webp |
-| Custom software | visuals/Foldline9.blend | public/art/9.webp |
-| Applied AI | visuals/Foldline12.blend | public/art/12.webp |
+| Delivery docket to draft invoice | visuals/scanner.blend | public/art/scanner.webp |
+| Field service job sheet | visuals/clipboard.blend | public/art/clipboard.webp |
+| Incoming order | visuals/inbox.blend | public/art/inbox.webp |
+| Foldline monogram | visuals/emblem.blend | public/art/emblem.webp |
 
-The site loads transparent WebP stills. The scenes are editable and include the Cycles lighting and camera. To reproduce a study in a separate working copy, create a scratch directory, then run `blender -b -P visuals/sculpt.py -- 1440 54 18` from the project root. This regenerates the selected scene and writes `scratch/sculpt18.png`. Crop transparent margins and export WebP for the matching file in public/art. Rebuild and restart after asset changes.
+The website serves transparent WebP stills. The scenes include geometry, lighting and cameras. To rebuild with Blender 4.3 and DejaVu Sans on Debian, run these commands from a working copy. They replace the four production renders and the editable scenes.
+
+```sh
+blender -b -t 2 -P visuals/workshop.py -- 1440 42 scanner
+blender -b -t 2 -P visuals/workshop.py -- 1200 32 clipboard inbox emblem
+npm run build
+```
+
+The share image at `public/art/foldline-share.webp` is a 1200 × 630 capture of `visuals/share.html` with local fonts installed by npm. Recapture it if you change the brand or positioning and export in WebP. The earlier numbered artwork remains available for the dated strategy and launch reports.

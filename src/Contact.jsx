@@ -227,7 +227,13 @@ export default function Contact({ booking: initial, settings, search }) {
   const stepped = useRef(false)
   const [form, setForm] = useState(() => {
     const service = new URLSearchParams(search).get('service')
-    return { ...blank, service: topics.includes(service) ? service : '' }
+    const oldTopics = {
+      'Repetitive admin': 'Workflow automation',
+      'AI for everyday tasks': 'AI implementation',
+      'Connecting your tools': 'Systems integration',
+    }
+    const topic = Object.hasOwn(oldTopics, service) ? oldTopics[service] : service
+    return { ...blank, service: topics.includes(topic) ? topic : '' }
   })
   const choosing = booking && !slot
   const alternative =

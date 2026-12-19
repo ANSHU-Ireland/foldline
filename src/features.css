@@ -446,16 +446,17 @@
 }
 .cover img {
   position: absolute;
-  height: 106%;
-  width: 92%;
+  height: 90%;
+  width: 84%;
   object-fit: contain;
-  right: -5%;
-  bottom: -10%;
-  transform: rotate(-13deg);
+  right: 4%;
+  bottom: 5%;
+  filter: drop-shadow(0 11px 8px #403f371c);
+  transform: rotate(-4deg);
   transition: transform 0.4s;
 }
 .feature:hover img {
-  transform: rotate(-9deg) scale(1.05);
+  transform: rotate(0) scale(1.03);
 }
 .cover:before {
   content: '';
@@ -463,11 +464,12 @@
   inset: 0;
   background: repeating-linear-gradient(90deg, transparent 0 48px, #81817e2e 48px 49px);
 }
-.cover-12 {
+.cover-emblem,
+.cover-inbox {
   background: #23241f;
   color: white;
 }
-.cover-18 {
+.cover-scanner {
   background: #e5eae6;
 }
 .cover-print {

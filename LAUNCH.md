@@ -8,6 +8,9 @@ Use the [security record](SECURITY.md), [hosting and GitHub instructions](OPERAT
 
 ## 1. Owner and adviser
 
+- [ ] In **Admin → Website → Engineering network**, retain only confirmed work histories with permission to mention them. Check outside-work approvals, confidentiality, project staffing and access permissions. Keep the employer disclaimer on About. Add a named lead and bio only with agreement.
+- [ ] Use the [search launch guide](SEARCH.md). Confirm the public address, set `SEARCH_INDEXING=true` only on the live site and check the crawler rules, sitemap, title, preview card and Search Console verification.
+
 - [ ] Check the proposed name with [CRO](https://core.cro.ie/), [IPOI](https://www.ipoi.gov.ie/) and [EUIPO](https://www.euipo.europa.eu/). Confirm the business identity, right to use the brand and domain, Irish location, integration capabilities and ownership terms before marketing.
 - [ ] Enter the legal name including company form, registration details, registered office, public email and phone under **Admin → Website** on the production installation. Add VAT details where applicable. Verify the footer, contact and privacy pages on a phone. Blank fields stay hidden. Irish registration wording assumes the business is registered in Ireland.
 - [ ] Confirm fees, VAT treatment and scope. The proposed business prices exclude VAT. The free 30-minute call is distinct from the optional €490 review. The market plan calls the €1,950 offer an automation sprint. Customers see **Task automation**. A custom build starts at €5,900. Verify margins and ongoing charges before quoting.

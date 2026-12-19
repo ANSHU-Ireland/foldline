@@ -1,8 +1,8 @@
 export const services = [
   {
-    name: 'Repetitive admin',
+    name: 'Workflow automation',
     slug: 'workflow-automation',
-    art: 18,
+    art: 'scanner',
     short:
       'Take repetitive admin off your team’s desk. We connect the steps between an email arriving, a job being opened and an invoice going out.',
     example: 'From delivery docket to draft invoice',
@@ -17,7 +17,7 @@ export const services = [
   {
     name: 'Custom software',
     slug: 'custom-software',
-    art: 9,
+    art: 'clipboard',
     short:
       'Replace a shared spreadsheet or a patchwork of apps with a tool built for the job. Give each person the right view of live work.',
     example: 'One job board for the office and the field',
@@ -30,9 +30,9 @@ export const services = [
     tier: 2,
   },
   {
-    name: 'AI for everyday tasks',
+    name: 'AI implementation',
     slug: 'ai-implementation',
-    art: 12,
+    art: 'inbox',
     short:
       'Use AI to read documents, find answers and prepare drafts. Keep sensitive decisions with your team and measure errors before rollout.',
     example: 'A first pass through a crowded inbox',
@@ -45,9 +45,9 @@ export const services = [
     tier: 0,
   },
   {
-    name: 'Connecting your tools',
+    name: 'Systems integration',
     slug: 'systems-integration',
-    art: 18,
+    art: 'inbox',
     short:
       'Enter a customer’s details once. Keep sales, accounts and the jobs diary up to date when an order changes.',
     example: 'A clean handover from sales to delivery',
@@ -65,7 +65,7 @@ export const sectors = [
   {
     name: 'Logistics & distribution',
     slug: 'logistics',
-    art: 9,
+    art: 'scanner',
     short:
       'Match orders to proof of delivery, flag missing paperwork and give accounts a clear path to billing.',
     example: 'Where did that order go?',
@@ -81,7 +81,7 @@ export const sectors = [
   {
     name: 'Field services',
     slug: 'field-services',
-    art: 18,
+    art: 'clipboard',
     short:
       'Bring bookings, field notes, recurring visits and sign-offs into one view for your office and mobile teams.',
     example: 'Keeping service visits on schedule',
@@ -97,7 +97,7 @@ export const sectors = [
   {
     name: 'Professional services',
     slug: 'professional-services',
-    art: 12,
+    art: 'inbox',
     short:
       'Collect the right information up front and keep client files, open requests and deadlines in sync.',
     example: 'Taking on a new client',
@@ -190,6 +190,16 @@ export const questions = [
   ],
 ]
 
+// Company names describe the experience of people offering to contribute to projects.
+export const networkFields = ['Meta', 'Google', 'Microsoft', 'J.P. Morgan'].map((name, i) => [
+  'network-' + i,
+  'Workplace ' + (i + 1),
+  50,
+  null,
+  name,
+])
+export const optionalCopy = (key) => key.startsWith('network-')
+
 // Stable keys shared between the publishing form, server validation and public renderer.
 export const copyGroups = [
   [
@@ -212,6 +222,15 @@ export const copyGroups = [
       5,
       a,
     ]),
+  ],
+  [
+    'Engineering network',
+    'Only publish experience you can verify and have permission to share. Leave a workplace blank to remove it. A named project lead appears on About when both details are filled in.',
+    [
+      ...networkFields,
+      ['network-lead', 'Project lead’s name', 80, null, ''],
+      ['network-bio', 'Role, relevant experience and responsibilities', 520, 4, ''],
+    ],
   ],
 ]
 export const answerFields = copyGroups[2][2]

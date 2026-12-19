@@ -13,6 +13,7 @@ services:
       DATA_DIR: /var/lib/foldline
       BACKUP_DIR: /var/backups/foldline
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Supply the canonical HTTPS origin}
+      SEARCH_INDEXING: ${SEARCH_INDEXING:-true}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Supply a unique password from the host secret store}
       TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
       TEAM_ALERTS: ${TEAM_ALERTS:-false}

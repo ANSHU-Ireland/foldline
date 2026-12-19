@@ -1,6 +1,6 @@
 # Foldline security and acceptance record
 
-**18 December 2026 · Private release candidate**
+**19 December 2026 · Private release candidate**
 
 The team tested a local build with disposable customer data. Live hosting, real message delivery, external identity controls and an independent penetration test remain outside this assessment. The buyer research used published evidence. A person still needs to observe real users completing the acceptance tasks.
 
@@ -8,17 +8,21 @@ The team tested a local build with disposable customer data. Live hosting, real 
 
 | Check | Result | Record in release ZIP |
 | --- | --- | --- |
-| Node application tests | 73 passed, none skipped | [Test log](evidence/sales/node.txt) |
-| Public site in Chromium | 196 of 196 passed at five widths | [Cases](evidence/sales/public.json) |
-| Admin and client portal | Passed booking, recovery, publishing and access journeys | [Portal](evidence/sales/portal.txt) |
-| Sales journey | Passed discovery, restrictions, booking, cancellation, rebooking and ARR transitions | [Sales](evidence/sales/browser.txt) |
-| npm advisories | No known vulnerabilities reported across 50 dependency records at check time | [Audit](evidence/sales/npm-audit.json) |
-| Offline checks | Lockfile sources, integrity metadata, credential patterns and browser asset boundaries passed | [Scan](evidence/sales/security.txt) |
-| Production image | Docker build and Compose validation passed. Tested as UID 1000 with a read-only root, no capabilities, no external network and fresh temporary storage | [Container](evidence/sales/container.txt) |
+| Node application tests | 81 passed, none skipped | [Test log](evidence/brand/node.txt) |
+| Public site in Chromium | 199 of 199 passed at five widths | [Cases](evidence/brand/public.json) |
+| Admin and client portal | Passed booking, recovery, publishing and access journeys | [Portal](evidence/brand/portal.txt) |
+| Sales journey | Passed discovery, restrictions, booking, cancellation, rebooking and ARR transitions | [Sales](evidence/brand/browser.txt) |
+| npm advisories | No known vulnerabilities reported across 50 dependency records at check time | [Audit](evidence/brand/npm-audit.json) |
+| Offline checks | Lockfile sources, integrity metadata, credential patterns and browser asset boundaries passed | [Scan](evidence/brand/security.txt) |
+| Production image | Docker build and Compose validation passed. Tested as UID 1000 with a read-only root, no capabilities, no external network and fresh temporary storage | [Container](evidence/brand/container.txt) |
 
 The image served the managed offer, rejected unauthenticated sales reads, then returned the 7,840-company catalogue after sign-in. A SQLite snapshot passed checksum, database and foreign key checks and restored into a separate empty directory. This exercise used disposable data. Verify recovery from an encrypted offsite copy on the final host as well.
 
 The test suite checks session and origin controls, duplicate bookings, stale edits, private invitation expiry and replay, contact restrictions and account deletion. The static scan compares public assets against the company names and private markers. Pattern checks can miss secrets, especially inside binary files. The dependency audit covers published npm advisories at a point in time. Run an OS and image vulnerability scan on the actual deployment and review any findings.
+
+## Search and experience claims
+
+The production-mode tests used a disposable HTTPS origin. They exercised canonical links and unique titles and descriptions across 20 URLs, structured data, RSS, sitemap, primary images, current prices, staging exclusions, admin and client boundaries, and removal of the engineering experience fields. The public journeys checked which demo each illustration opens. The admin journey published a synthetic project lead and removed a workplace in a temporary database. The test did not verify anyone’s employment history or obtain endorsement or consent. Complete [the search and claims checklist](SEARCH.md) on your final domain.
 
 ## Before accepting live data
 

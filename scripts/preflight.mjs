@@ -29,6 +29,10 @@ check(
     !/(^|\.)(localhost|example|invalid|test)$/.test(target.hostname),
   'Use the exact HTTPS origin of the business website.',
 )
+check(
+  (env.SEARCH_INDEXING ?? 'true') === 'true',
+  'Allow search indexing only on the final public domain. Use SEARCH_INDEXING=true at launch.',
+)
 const hops = Number(env.TRUST_PROXY_HOPS ?? 0)
 check(
   Number.isSafeInteger(hops) && hops >= 0,

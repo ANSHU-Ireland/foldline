@@ -187,7 +187,7 @@ export function Managed() {
             </a>
           </div>
         </div>
-        <img src="/art/9.webp" alt="" />
+        <img src="/art/inbox.webp" width="1200" height="1200" alt="" />
       </section>
       <section className="wrap section" id="managed-plans">
         <div className="label mono">12-month service</div>

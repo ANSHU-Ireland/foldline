@@ -29,7 +29,7 @@ import {
 import Sales from './Sales'
 import BlogEditor from './BlogEditor'
 import Brand from './Brand'
-import { copyGroups } from './content'
+import { copyGroups, optionalCopy } from './content'
 import { saveAppointment } from './calendar'
 import './portal.css'
 
@@ -1311,7 +1311,7 @@ function Website() {
                 const props = {
                   name,
                   maxLength,
-                  required: i !== 0,
+                  required: i !== 0 && !optionalCopy(name),
                   disabled: busy,
                   value: changes[name] ?? feed.data[name],
                   onChange(e) {

@@ -9,12 +9,21 @@ const formatted = (date) =>
     year: 'numeric',
     timeZone: 'Europe/Dublin',
   })
-const art = {
-  'ai-delivery-dockets': 9,
-  'ai-inbox-permissions': 12,
-  'irish-business-ai': 18,
-  'test-an-ai-agent': 9,
-  'time-saved-by-ai': 18,
+function coverArt(post) {
+  switch (post.slug) {
+    case 'ai-delivery-dockets':
+      return 'scanner'
+    case 'ai-inbox-permissions':
+      return 'inbox'
+    case 'test-an-ai-agent':
+    case 'time-saved-by-ai':
+      return 'clipboard'
+    default:
+      return 'emblem'
+  }
+}
+export function coverUrl(post) {
+  return '/art/' + coverArt(post) + '.webp'
 }
 function Byline({ post, full = false }) {
   return (
@@ -27,8 +36,8 @@ function Byline({ post, full = false }) {
 }
 function Cover({ post }) {
   return (
-    <div className={'cover cover-' + (art[post.slug] || 12)} aria-hidden="true">
-      <img alt="" src={'/art/' + (art[post.slug] || 12) + '.webp'} />
+    <div className={'cover cover-' + coverArt(post)} aria-hidden="true">
+      <img alt="" src={coverUrl(post)} />
       <div className="cover-print mono">Foldline / Notes</div>
     </div>
   )
@@ -212,12 +221,7 @@ export function Post({ post, posts }) {
             </a>
           </div>
           {copied && copied !== 'Copied' && (
-            <input
-              aria-label="Article address"
-              readOnly
-              value={copied}
-              onFocus={(e) => e.target.select()}
-            />
+            <input aria-label="Article address" readOnly value={copied} onFocus={(e) => e.target.select()} />
           )}
           {next !== post && (
             <a className="story-next" href={link(next)}>
