@@ -1,0 +1,216 @@
+.portal .sales {
+  .pk-kit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(325px, 1fr);
+    gap: 20px;
+    align-items: start;
+    padding-bottom: 40px;
+  }
+  .pk-main,
+  .pk-side {
+    min-width: 0;
+    display: grid;
+    gap: 20px;
+  }
+  .pk-kit .p-panel {
+    min-width: 0;
+  }
+  .pk-kit h3,
+  .pk-kit h2 {
+    text-wrap: balance;
+  }
+  .pk-row,
+  .pk-links,
+  .pk-copy,
+  .pk-file,
+  .pk-kit dl div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pk-kit select {
+    max-width: 100%;
+    text-overflow: ellipsis;
+    padding-right: 22px;
+    font-size: 14px;
+    min-width: 0;
+  }
+  .pk-row select {
+    width: auto;
+  }
+  .pk-kit p,
+  .pk-compare p {
+    line-height: 1.55;
+    color: #51534f;
+    margin: 10px 0 20px;
+  }
+  .pk-kit small,
+  .pk-compare small {
+    display: block;
+  }
+  .pk-kit blockquote {
+    margin: 27px 0 18px;
+    white-space: pre-line;
+    text-wrap: pretty;
+    font-size: clamp(20px, 1.82vw, 25px);
+    line-height: 1.36;
+    letter-spacing: -0.033em;
+    font-weight: 480;
+    border-left: 3px solid var(--orange);
+    padding-left: 20px;
+  }
+  .pk-kit .pk-copy,
+  .pk-links {
+    justify-content: flex-start;
+    gap: 9px 18px;
+  }
+  .pk-kit .pk-copy small {
+    color: #315d3b;
+  }
+  .pk-kit .pk-copy textarea {
+    flex-basis: 100%;
+  }
+  .pk-kit .pk-example {
+    display: grid;
+    grid-template-columns: minmax(90px, 24%) 1fr;
+    align-items: center;
+    gap: 24px;
+    background: #f6f6f2;
+    border-radius: 9px;
+    margin: 26px 0;
+    padding: 24px;
+  }
+  .pk-kit .pk-example img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 7px #30201214);
+  }
+  .pk-example p {
+    font-size: 14px;
+    margin-bottom: 13px;
+  }
+  .pk-kit .pk-warning {
+    line-height: 1.55;
+    margin: 14px 0;
+    font-size: 14px;
+    border-radius: 7px;
+    background: #fff3ec;
+    padding: 14px 16px;
+    color: #763917;
+  }
+  .pk-links {
+    margin: 20px 0 10px;
+  }
+  .pk-links a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .pk-downloads {
+    background: #20211d;
+    color: white;
+  }
+  .pk-downloads h2,
+  .pk-side .p-label + h3 {
+    margin: 15px 0 18px;
+  }
+  .pk-kit .pk-downloads p,
+  .pk-kit .pk-downloads small {
+    color: #d5d6d1;
+  }
+  .pk-kit .pk-file {
+    font-weight: 520;
+    padding: 15px 0;
+    font-size: 14px;
+    border-top: 1px solid var(--p-line);
+  }
+  .pk-downloads .pk-file {
+    border-color: #4b4c47;
+  }
+  .pk-file:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .pk-kit .pk-file small {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .pk-kit .pk-file:last-child {
+    padding-bottom: 0;
+  }
+  .pk-side select {
+    margin: 17px 0 5px;
+  }
+  .pk-kit dl {
+    display: grid;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 20px 0;
+  }
+  .pk-kit dl div {
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--p-line);
+  }
+  .pk-kit dd {
+    margin: 0;
+    font-weight: 555;
+  }
+  .pk-compare {
+    margin: 18px 0 0;
+    background: #f6f6f2;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .pk-compare p {
+    margin: 5px 0 12px;
+  }
+  .pk-compare summary {
+    cursor: pointer;
+    font-weight: 540;
+  }
+  .pk-compare details[open] summary {
+    margin-bottom: 12px;
+  }
+  @media (max-width: 900px) {
+    .pk-kit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pk-side {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .pk-kit .pk-side {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pk-kit .pk-row select {
+      width: 100%;
+    }
+    .pk-kit .pk-example {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      padding: 18px;
+    }
+    .pk-kit .pk-example img {
+      width: 115px;
+      margin: 0 auto 6px;
+    }
+    .pk-kit blockquote {
+      padding-left: 12px;
+      font-size: 19px;
+    }
+    .pk-kit .pk-row {
+      gap: 16px;
+    }
+    .pk-kit .pk-links .p-text,
+    .pk-kit .pk-example .p-button {
+      white-space: normal;
+    }
+  }
+}

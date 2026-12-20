@@ -27,6 +27,7 @@ import {
   X,
 } from 'lucide-react'
 import Sales from './Sales'
+import RepPortal from './RepPortal'
 import BlogEditor from './BlogEditor'
 import Brand from './Brand'
 import { copyGroups, optionalCopy } from './content'
@@ -649,6 +650,9 @@ function SignIn({ onSuccess }) {
             <ArrowRight size={17} />
           </button>
         </form>
+        <a className="p-text seller-link" href="/admin/rep">
+          Sales rep sign in <ArrowRight size={16} />
+        </a>
       </main>
     </div>
   )
@@ -1459,13 +1463,18 @@ function Admin() {
 }
 
 export function Portal() {
+  const seller = /^\/admin\/rep\/?$/.test(location.pathname)
   const admin = window.location.pathname.startsWith('/admin')
   const [token, setToken] = useState(window.location.hash.slice(1))
   useEffect(() => {
-    document.title = (admin ? 'Team workspace' : 'Client area') + ' · Foldline'
+    document.title = (seller ? 'Sales workspace' : admin ? 'Team workspace' : 'Client area') + ' · Foldline'
     const change = () => setToken(window.location.hash.slice(1))
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
-  }, [admin])
-  return <div className="portal">{admin ? <Admin /> : <Client key={token} token={token} />}</div>
+  }, [admin, seller])
+  return (
+    <div className="portal">
+      {seller ? <RepPortal request={request} /> : admin ? <Admin /> : <Client key={token} token={token} />}
+    </div>
+  )
 }

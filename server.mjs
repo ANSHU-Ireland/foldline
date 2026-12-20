@@ -6,6 +6,7 @@ import { dirname, extname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { today, addDays, availableSlots, appointmentLabel } from './appointments.mjs'
 import { notifyTeam } from './alerts.mjs'
+import { createReps } from './reps.mjs'
 import { createSales } from './sales.mjs'
 import { createBlog, BlogError } from './blog.mjs'
 import { buyers } from './src/buyers.js'
@@ -399,7 +400,6 @@ function reply(row, input, admin) {
   return thread(readEnquiry.get(row.id), admin)
 }
 
-const sales = createSales({ db, check, field, write, slots, createEnquiry, updateEnquiry })
 const hour = 3600000
 const sessions = new Map()
 const requests = new Map()
@@ -437,8 +437,49 @@ function cookie(req, res, session = '') {
   )
 }
 
+const reps = createReps({
+  db,
+  check,
+  write,
+  limit,
+  clientIP,
+  origin,
+  onRevoke: (id) => sales.revokeAssigned(id),
+})
+const sales = createSales({ db, check, field, write, slots, createEnquiry, updateEnquiry, reps, settings })
+const materials = new Map([
+  ['Foldline-Field-Guide.pdf', 'application/pdf'],
+  ['Foldline-Pitch.pdf', 'application/pdf'],
+  ['Foldline-Pitch.pptx', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'],
+  ['COMPETITIVE-RESEARCH.md', 'text/markdown; charset=utf-8'],
+  ['FREELANCE-SALES.md', 'text/markdown; charset=utf-8'],
+])
+function material(req, res, path) {
+  // The host can serve both roles. Rep credentials are scoped to /rep only.
+  if (!(sessions.get(sessionId(req)) > Date.now())) reps.requireRep(req)
+  check(['GET', 'HEAD'].includes(req.method), 'Unsupported method.', 405)
+  const name = path.slice('/api/admin/rep/materials/'.length)
+  check(materials.has(name), 'Material unavailable.', 404)
+  const file = join(root, name)
+  const info = statSync(file, { throwIfNoEntry: false })
+  check(info?.isFile(), 'Material unavailable.', 404)
+  res.setHeader('Content-Type', materials.get(name))
+  res.setHeader('Content-Disposition', 'attachment; filename="' + name + '"')
+  res.setHeader('Content-Length', info.size)
+  if (req.method === 'HEAD') return res.end()
+  const fileStream = createReadStream(file)
+  fileStream.on('error', () => res.destroy())
+  res.on('close', () => fileStream.destroy())
+  fileStream.pipe(res)
+}
 function adminApi(req, res, path, input) {
   const { method } = req
+  if (path === '/api/admin/rep/sales') {
+    const rep = reps.requireRep(req)
+    if (method === 'POST') limit('rep-updates:' + rep.id, 120, hour / 4)
+    return sales.handle(method, input, rep)
+  }
+  if (path.startsWith('/api/admin/rep/')) return reps.auth(req, res, path, input)
   if (path === '/api/admin/login' && method === 'POST') {
     const key = 'auth:' + clientIP(req)
     limit(key, 10, hour / 4)
@@ -460,6 +501,7 @@ function adminApi(req, res, path, input) {
     return { ok: true }
   }
   check(sessions.get(sessionId(req)) > Date.now(), 'Sign in to continue.', 401)
+  if (path === '/api/admin/team') return reps.manage(method, input)
   if (path === '/api/admin/sales') return sales.handle(method, input)
   if (path === '/api/admin/blog') return blog.admin(method, path, input)
   if (path === '/api/admin/settings' && method === 'PATCH') return write(() => saveSettings(input))
@@ -665,6 +707,7 @@ const server = createServer({ requestTimeout: 30000, headersTimeout: 15000 }, as
     if (!path.startsWith('/api/')) return serve(req, res, path)
     res.setHeader('X-Robots-Tag', 'noindex, nofollow')
     res.setHeader('Content-Type', 'application/json; charset=utf-8')
+    if (path.startsWith('/api/admin/rep/materials/')) return material(req, res, path)
     res.end(JSON.stringify(await api(req, res, path)))
   } catch (error) {
     const expected = error instanceof HttpError || error instanceof BlogError

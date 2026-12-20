@@ -17,6 +17,8 @@ import {
 } from 'lucide-react'
 import {
   rates,
+  projects,
+  topicFor,
   mix,
   target,
   months,
@@ -29,6 +31,9 @@ import {
   threshold,
 } from './sales-plan'
 import './sales.css'
+import Team from './Team'
+import Funnel, { Today } from './Funnel'
+import PitchKit, { Comparison } from './PitchKit'
 
 const eur = (n) =>
   new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n)
@@ -44,9 +49,10 @@ const fmt = (iso, time = false) =>
     : '—'
 const num = (n) => n.toLocaleString('en-IE')
 const url = '/api/admin/sales'
-const due = (a, day) => a.due && a.due <= day && !a.blocked && !['Lost', 'Ended'].includes(phase(a, day))
+const due = (a, day) =>
+  a.due && a.due <= day && !a.blocked && !['Lost', 'Ended', 'Won'].includes(phase(a, day))
 const label = (s) => (s === 'Held' ? 'Call held' : s === 'Ready' ? 'Ready to reply' : s)
-const stageOptions = [...stages.slice(0, 7), 'Live', 'Lost', 'Ended']
+const stageOptions = [...stages.slice(0, 7), 'Live', 'Won', 'Lost', 'Ended']
 const display = (a) =>
   a.key ? a.company.toLowerCase().replace(/(^|\s)\p{L}/gu, (x) => x.toUpperCase()) : a.company
 function Attribution({ cat }) {
@@ -78,6 +84,7 @@ function exportAccounts(list, cat, day) {
       'Source channel',
       'Service',
       'Monthly fee EUR',
+      'One-off fee EUR',
       'Next review',
       'Sales blocked',
       'Record date',
@@ -95,8 +102,9 @@ function exportAccounts(list, cat, day) {
       a.score,
       phase(a, day),
       a.channel,
-      a.plan,
-      a.fee || '',
+      projects[a.project] || a.plan,
+      a.project ? '' : a.fee || '',
+      a.project ? a.fee : '',
       a.due,
       a.blocked ? 'Yes' : 'No',
       a.asOf,
@@ -489,7 +497,7 @@ function AccountTable({ data, open, go, status, setStatus }) {
       (status === 'All accounts' ||
         (status === 'Due' ? due(a, data.day) : status === 'Blocked' ? a.blocked : state === status)) &&
       (!sector || a.sector === sector) &&
-      [a.company, a.channel, a.sector, a.county, a.owner, a.key, a.plan]
+      [a.company, a.channel, a.sector, a.county, a.owner, a.key, a.plan, projects[a.project]]
         .join(' ')
         .toLowerCase()
         .includes(q.trim().toLowerCase())
@@ -542,19 +550,21 @@ function AccountTable({ data, open, go, status, setStatus }) {
             </option>
           ))}
         </select>
-        <button
-          disabled={!list.length}
-          onClick={() => exportAccounts(list, data.catalogue, data.day)}
-          className="p-text"
-        >
-          <Download size={15} />
-          Export CSV
-        </button>
+        {!data.rep && (
+          <button
+            disabled={!list.length}
+            onClick={() => exportAccounts(list, data.catalogue, data.day)}
+            className="p-text"
+          >
+            <Download size={15} />
+            Export CSV
+          </button>
+        )}
       </div>
       <div className="sl-item sl-labels">
         <span>Business</span>
         <span>Stage</span>
-        <span>Monthly fee</span>
+        <span>Fee ex VAT</span>
         <span>Next step</span>
         <span>Owner</span>
       </div>
@@ -573,7 +583,7 @@ function AccountTable({ data, open, go, status, setStatus }) {
           </span>
           <span>
             {a.fee ? eur(a.fee) : '—'}
-            <small>{a.plan}</small>
+            <small>{projects[a.project] || (a.plan ? a.plan + ' / month' : '')}</small>
           </span>
           <span>
             <small className={due(a, data.day) ? 'sl-due' : ''}>{a.due ? fmt(a.due) : ''}</small>
@@ -707,11 +717,7 @@ function Booking({ a, data, invite, act, locked, openInbox }) {
   const days = [...new Set(data.slots.map((x) => x.slice(0, 10)))]
   const [day, changeDay] = useState(days[0] || '')
   const link = invite
-    ? location.origin +
-      '/book?service=' +
-      encodeURIComponent(a.plan ? 'Managed ' + a.plan : 'Managed service') +
-      '#invite=' +
-      invite
+    ? location.origin + '/book?service=' + encodeURIComponent(topicFor(a)) + '#invite=' + invite
     : ''
   const draft =
     'Thanks for asking about a call with Foldline. You can pick a free 30-minute slot here using the email we agreed.\n\n' +
@@ -734,7 +740,19 @@ function Booking({ a, data, invite, act, locked, openInbox }) {
           <p>
             <strong>{fmt(a.slot, true)} · Irish time</strong>
             <br />
-            Use the enquiry to manage this appointment. Log its outcome after the call.
+            {data.rep ? (
+              <>
+                {a.callName && a.callPhone && (
+                  <>
+                    <strong>{a.callName}</strong> · <a href={'tel:' + a.callPhone}>{a.callPhone}</a>
+                    <br />
+                  </>
+                )}
+                Check with the owner before calling. Ask them to change or cancel appointments.
+              </>
+            ) : (
+              'Use the enquiry to manage this appointment. Log its outcome after the call.'
+            )}
           </p>
         </>
       ) : a.blocked ? (
@@ -749,7 +767,7 @@ function Booking({ a, data, invite, act, locked, openInbox }) {
           <p>
             Only arrange a call the buyer requested. Save changes before booking. All times are in Ireland.
           </p>
-          {!a.enquiryId && (
+          {!a.hasEnquiry && (
             <>
               <button
                 className="p-button plain"
@@ -783,10 +801,10 @@ function Booking({ a, data, invite, act, locked, openInbox }) {
               )}
             </>
           )}
-          {a.enquiryId && !a.hasPhone ? (
+          {a.hasEnquiry && !a.hasPhone ? (
             <p>There is no call-back number on this enquiry. Ask the client to book through the website.</p>
           ) : (
-            <details open={!!a.enquiryId}>
+            <details open={!!a.hasEnquiry}>
               <summary>Book an agreed time</summary>
               {days.length ? (
                 <form
@@ -802,7 +820,7 @@ function Booking({ a, data, invite, act, locked, openInbox }) {
                     })
                   }}
                 >
-                  {!a.enquiryId && (
+                  {!a.hasEnquiry && (
                     <>
                       <label>
                         Contact name
@@ -843,7 +861,7 @@ function Booking({ a, data, invite, act, locked, openInbox }) {
                     <input type="checkbox" name="confirmed" required />
                     The buyer agreed this time and has the privacy notice.
                   </label>
-                  <button disabled={locked || (!a.contact && !a.enquiryId)} className="p-button">
+                  <button disabled={locked || (!a.contact && !a.hasEnquiry)} className="p-button">
                     Book agreed call
                   </button>
                   <small>Confirm directly with the buyer. No automatic email is sent.</small>
@@ -864,23 +882,29 @@ function Account({ a, data, mutate, invite, busy, back, openInbox, error, notice
   const [confirm, setConfirm] = useState(false)
   const dirty = JSON.stringify(x) !== JSON.stringify(a)
   const today = data.day
-  const closed = ['Lost', 'Ended'].includes(a.stage)
+  const assignedRep = !!data.rep
+  const closed =
+    ['Lost', 'Ended'].includes(a.stage) ||
+    (a.stage === 'Signed' && !!a.project) ||
+    (assignedRep && (a.blocked || ['Proposal', 'Signed'].includes(a.stage)))
+  const frozen = assignedRep && ['Proposal', 'Signed', 'Ended'].includes(a.stage)
   const signed = x.stage === 'Signed',
     ending = ['Lost', 'Ended'].includes(x.stage)
   const showAgree = signed || (x.stage === 'Held' && a.stage !== 'Held')
-  const stageList = closed
-    ? [a.stage]
-    : a.stage === 'Signed'
-      ? ['Signed', a.start > today ? 'Lost' : 'Ended']
-      : [
-          ...new Set([
-            a.stage,
-            ...(a.stage === 'Research' ? ['Ready'] : []),
-            ...(['Ready', 'Booked'].includes(a.stage) ? ['Held'] : []),
-            ...({ Held: ['Qualified'], Qualified: ['Proposal'], Proposal: ['Signed'] }[a.stage] || []),
-            'Lost',
-          ]),
-        ]
+  const stageList =
+    closed || (assignedRep && a.stage === 'Qualified')
+      ? [a.stage]
+      : a.stage === 'Signed'
+        ? ['Signed', a.start > today ? 'Lost' : 'Ended']
+        : [
+            ...new Set([
+              a.stage,
+              ...(a.stage === 'Research' ? ['Ready'] : []),
+              ...(['Ready', 'Booked'].includes(a.stage) ? ['Held'] : []),
+              ...({ Held: ['Qualified'], Qualified: ['Proposal'], Proposal: ['Signed'] }[a.stage] || []),
+              'Lost',
+            ]),
+          ]
   const edit = (key, value) => {
     const changes = { [key]: value }
     if (key === 'stage') {
@@ -891,7 +915,7 @@ function Account({ a, data, mutate, invite, busy, back, openInbox, error, notice
           {
             Ready: 'Agree the day and time',
             Held: 'Confirm the cost and decision process',
-            Qualified: 'Arrange a review of the proposal',
+            Qualified: assignedRep ? 'Owner to review scope and pricing' : 'Arrange a review of the proposal',
             Proposal: 'Confirm the decision date',
             Signed: 'Review delivery and value',
             Lost: '',
@@ -899,11 +923,16 @@ function Account({ a, data, mutate, invite, busy, back, openInbox, error, notice
           }[value] || x.next
       if (['Lost', 'Ended'].includes(value)) changes.due = ''
     }
-    if (key === 'plan') changes.fee = rates[value] || 0
+    if (key === 'service') {
+      delete changes.service
+      changes.plan = Object.hasOwn(rates, value) ? value : ''
+      changes.project = Object.hasOwn(projects, value) ? value : ''
+      changes.fee = Number(rates[value] || data.prices[value] || 0)
+    }
     if (key === 'permission' && value === 'Unverified')
       Object.assign(changes, { contact: '', proof: '', agreedOn: '' })
     if (key === 'permission' && value !== 'Unverified' && !x.agreedOn) changes.agreedOn = today
-    if (key === 'start' && value && !x.end && Number.isFinite(Date.parse(value))) {
+    if (key === 'start' && !x.project && value && !x.end && Number.isFinite(Date.parse(value))) {
       const d = new Date(value)
       d.setUTCFullYear(d.getUTCFullYear() + 1)
       d.setUTCDate(d.getUTCDate() - 1)
@@ -984,6 +1013,13 @@ function Account({ a, data, mutate, invite, busy, back, openInbox, error, notice
           {notice}
         </p>
       )}
+      {assignedRep && (a.stage === 'Qualified' || frozen) && (
+        <div className="p-panel p-pad rep-context">
+          {frozen
+            ? 'The owner is handling the commercial terms. This record is read-only.'
+            : 'Handed to the owner for review. Keep the agreed next step and evidence up to date.'}
+        </div>
+      )}
       <div className="sl-record">
         <form
           onSubmit={(e) => {
@@ -996,7 +1032,7 @@ function Account({ a, data, mutate, invite, busy, back, openInbox, error, notice
             <div className="sl-fields">
               {select('stage', 'Sales stage', stageList)}
               {select('channel', 'How we met', channels)}
-              {entry('owner', 'Account owner', { maxLength: 80 })}
+              {entry('owner', 'Account owner', { maxLength: 80, readOnly: !!a.repId })}
               {entry('due', 'Follow-up date', { type: 'date' })}
             </div>
             {entry('next', 'Agreed action', { maxLength: 240 })}
@@ -1039,8 +1075,31 @@ function Account({ a, data, mutate, invite, busy, back, openInbox, error, notice
             {entry('impact', 'Who was affected and what did it cost?', { maxLength: 500 })}
             {entry('decision', 'Who approves it, and by when?', { maxLength: 250 })}
             <div className="sl-fields">
-              {select('plan', 'Proposed service', ['', ...Object.keys(rates)])}
-              {entry('fee', 'Monthly recurring fee (€)', {
+              <label>
+                Proposed service
+                <select
+                  name="plan"
+                  value={x.project || x.plan}
+                  onChange={(e) => edit('service', e.target.value)}
+                  disabled={a.stage === 'Signed'}
+                >
+                  <option value="">Choose a service</option>
+                  <optgroup label="One-off project">
+                    {Object.entries(projects).map(([k, v]) => (
+                      <option key={k} value={k}>
+                        {v}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Monthly service">
+                    {Object.keys(rates).map((k) => (
+                      <option key={k}>{k}</option>
+                    ))}
+                  </optgroup>
+                </select>
+              </label>
+              {entry('fee', x.project ? 'One-off fee (€)' : 'Monthly recurring fee (€)', {
+                readOnly: assignedRep,
                 type: 'number',
                 min: 0,
                 max: 1000000,
@@ -1059,6 +1118,22 @@ function Account({ a, data, mutate, invite, busy, back, openInbox, error, notice
                 required: true,
               })}
             </div>
+            {x.project && (
+              <div className="sl-fit">
+                <strong>
+                  {projects[x.project]} · {eur(x.fee)} ex VAT
+                </strong>
+                <p>
+                  Including other first-year costs, compare {eur(Number(x.fee) + Number(x.extras))} with the
+                  buyer’s estimate of {eur(x.value)}. This project does not count towards recurring revenue.
+                </p>
+                {x.value < Number(x.fee) + Number(x.extras) && (
+                  <small>
+                    Check existing tools first. Record the buyer’s reason for any exception in the notes.
+                  </small>
+                )}
+              </div>
+            )}
             {x.plan && (
               <div className="sl-fit">
                 <strong>
@@ -1078,6 +1153,19 @@ function Account({ a, data, mutate, invite, busy, back, openInbox, error, notice
                 )}
               </div>
             )}
+            <hr />
+            <h2>Supplier comparison</h2>
+            <label>
+              Alternative under consideration
+              <select {...props('rival')}>
+                <option value="">None discussed</option>
+                {data.battlecards.map((c) => (
+                  <option key={c.name}>{c.name}</option>
+                ))}
+              </select>
+            </label>
+            <Comparison card={data.battlecards.find((c) => c.name === x.rival)} />
+            {entry('evaluation', 'What would change the buyer’s decision?', { maxLength: 480 })}
             <label>
               Team notes
               <textarea
@@ -1087,22 +1175,31 @@ function Account({ a, data, mutate, invite, busy, back, openInbox, error, notice
                 placeholder="Evidence, objections, risks and the customer’s preferred next step"
               />
             </label>
-            {(signed || a.stage === 'Ended') && (
+            <small>
+              Sales notes and permission evidence are visible to the owner and any rep assigned to this
+              account. Keep private details out.
+            </small>
+            {!assignedRep && (signed || a.stage === 'Ended') && (
               <>
                 <hr />
-                <h2>Recurring contract</h2>
+                <h2>{x.project ? 'One-off order' : 'Recurring contract'}</h2>
                 <p>
-                  Use agreed fees excluding VAT and one-offs. Compare with signed terms and invoices. The
-                  service counts automatically between these dates.
+                  {x.project
+                    ? 'Only record an accepted order. Payment is tracked separately.'
+                    : 'Use agreed recurring fees excluding VAT and one-offs. The service counts automatically between these dates.'}
                 </p>
                 {entry('reference', 'Unique contract reference', { required: true, maxLength: 100 })}
                 <div className="sl-fields">
-                  {entry('start', 'Service start', { type: 'date', required: true })}
-                  {entry('end', 'Last service day', { type: 'date', required: true })}
+                  {entry('start', x.project ? 'Accepted on' : 'Service start', {
+                    type: 'date',
+                    required: true,
+                    max: x.project ? today : undefined,
+                  })}
+                  {!x.project && entry('end', 'Last service day', { type: 'date', required: true })}
                 </div>
               </>
             )}
-            {showAgree && (
+            {showAgree && !closed && (
               <label className="sl-check">
                 <input
                   type="checkbox"
@@ -1111,7 +1208,9 @@ function Account({ a, data, mutate, invite, busy, back, openInbox, error, notice
                   required
                 />
                 {signed
-                  ? 'I checked the signed agreement and recurring fees.'
+                  ? x.project
+                    ? 'I checked the accepted order and fee.'
+                    : 'I checked the signed agreement and recurring fees.'
                   : 'I confirm a discovery conversation took place.'}
               </label>
             )}
@@ -1175,34 +1274,38 @@ function Account({ a, data, mutate, invite, busy, back, openInbox, error, notice
               Created from {a.source} · {fmt(a.asOf)}
             </small>
           </div>
-          <div className="p-panel p-pad sl-actions">
-            {!a.blocked && (
-              <button
-                className="p-text danger"
-                disabled={busy}
-                onClick={() =>
-                  window.confirm(
-                    'Block further sales contact, clear stored permission and revoke invitations? This also blocks matching addresses. Existing appointments and contracts remain.',
-                  ) && act('block')
-                }
-              >
-                <CircleOff size={16} />
-                Do not contact
-              </button>
-            )}
-            <button
-              className="p-text danger"
-              disabled={busy}
-              onClick={() =>
-                window.confirm(
-                  'Delete the sales record and remove its value from reporting? The inbox, appointments and any contact restriction will remain.',
-                ) && act('delete')
-              }
-            >
-              <Trash2 size={16} />
-              Delete sales record
-            </button>
-          </div>
+          {(!a.blocked || !assignedRep) && (
+            <div className="p-panel p-pad sl-actions">
+              {!a.blocked && (
+                <button
+                  className="p-text danger"
+                  disabled={busy}
+                  onClick={() =>
+                    window.confirm(
+                      'Block further sales contact, clear stored permission and revoke invitations? This also blocks matching addresses. Existing appointments and contracts remain.',
+                    ) && act('block')
+                  }
+                >
+                  <CircleOff size={16} />
+                  Do not contact
+                </button>
+              )}
+              {!assignedRep && (
+                <button
+                  className="p-text danger"
+                  disabled={busy}
+                  onClick={() =>
+                    window.confirm(
+                      'Delete the sales record and remove its value from reporting? The inbox, appointments and any contact restriction will remain.',
+                    ) && act('delete')
+                  }
+                >
+                  <Trash2 size={16} />
+                  Delete sales record
+                </button>
+              )}
+            </div>
+          )}
           {closed && error && (
             <p role="alert" className="p-error">
               {error}
@@ -1214,14 +1317,14 @@ function Account({ a, data, mutate, invite, busy, back, openInbox, error, notice
   )
 }
 
-export default function Sales({ request, enquiries, onSync, openInbox }) {
+export default function Sales({ request, enquiries, onSync, openInbox, rep = null }) {
   const [refreshKey, reload] = useState(0)
   const [data, setData] = useState(null),
     [error, setError] = useState(''),
     [busy, wait] = useState(false),
     [selected, select] = useState(null),
     [notice, notify] = useState(''),
-    [tab, setTab] = useState('Pipeline'),
+    [tab, setTab] = useState(!rep && location.hash === '#team' ? 'Team' : 'Pipeline'),
     [panel, setPanel] = useState(''),
     [status, setStatus] = useState('All accounts')
   const lock = useRef(false)
@@ -1246,13 +1349,25 @@ export default function Sales({ request, enquiries, onSync, openInbox }) {
     setError('')
     notify('')
     try {
-      const next = await request(url, input ? 'POST' : 'GET', input)
+      const next = await request(rep ? '/api/admin/rep/sales' : url, input ? 'POST' : 'GET', input)
+      if (rep && next.rep?.id !== rep.id) {
+        window.dispatchEvent(new Event('sessionexpired'))
+        return
+      }
       setData(next)
       if (!input) reload((k) => k + 1)
       const op = input?.action
       if (input) {
         if (['incoming', 'book', 'delete'].includes(op)) onSync()
-        if (op === 'generate') {
+        if (op === 'assign') {
+          setTab('Team')
+          notify(
+            next.assigned +
+              ' account' +
+              (next.assigned === 1 ? '' : 's') +
+              ' transferred. Outstanding invitations revoked.',
+          )
+        } else if (op === 'generate') {
           setTab('Pipeline')
           setStatus('All accounts')
           setPanel('')
@@ -1287,6 +1402,10 @@ export default function Sales({ request, enquiries, onSync, openInbox }) {
         top()
       }
     } catch (e) {
+      if (rep && e.status === 404) {
+        select(null)
+        setData(null)
+      }
       setError(e.message || 'Could not reach the sales workspace.')
     } finally {
       lock.current = false
@@ -1340,8 +1459,8 @@ export default function Sales({ request, enquiries, onSync, openInbox }) {
     <div className="sales">
       <div className="p-heading">
         <div>
-          <span className="p-label">Ireland · 2027</span>
-          <h1>Sales</h1>
+          <span className="p-label">{rep ? 'Ireland · ' + rep.name : 'Ireland · 2027'}</span>
+          <h1>{rep ? 'My sales' : 'Sales'}</h1>
         </div>
         <div className="sl-tools">
           <button
@@ -1359,19 +1478,25 @@ export default function Sales({ request, enquiries, onSync, openInbox }) {
             <Plus size={16} />
             Add account
           </button>
-          <button className="p-button" onClick={() => setPanel(panel === 'generate' ? '' : 'generate')}>
-            <ListFilter size={16} />
-            Generate leads
-          </button>
+          {!rep && (
+            <button className="p-button" onClick={() => setPanel(panel === 'generate' ? '' : 'generate')}>
+              <ListFilter size={16} />
+              Generate leads
+            </button>
+          )}
         </div>
       </div>
       <div className="sl-tabs">
-        {['Pipeline', 'Incoming', 'Revenue plan', 'Call guide'].map((v) => (
+        {(rep
+          ? ['Pipeline', 'Funnel', 'Pitch kit', 'Call guide']
+          : ['Pipeline', 'Incoming', 'Team', 'Funnel', 'Revenue plan', 'Pitch kit', 'Call guide']
+        ).map((v) => (
           <button
             key={v}
             aria-pressed={tab === v}
             onClick={() => {
               setTab(v)
+              if (!rep) history.replaceState(null, '', v === 'Team' ? '/admin/sales#team' : '/admin/sales')
               setPanel('')
               setError('')
               notify('')
@@ -1426,11 +1551,17 @@ export default function Sales({ request, enquiries, onSync, openInbox }) {
           </button>
         </form>
       )}
-      {(tab === 'Pipeline' || tab === 'Revenue plan') && <Metrics stats={stats} data={data} go={go} />}
+      {tab === 'Team' && !rep && <Team data={data} request={request} load={load} busy={busy} show={show} />}
+      {tab === 'Pitch kit' && <PitchKit data={data} />}
+      {tab === 'Funnel' && <Funnel data={data} show={show} />}
+      {tab === 'Pipeline' && rep && <Today data={data} stats={stats} go={go} show={show} change={setTab} />}
+      {!rep && (tab === 'Pipeline' || tab === 'Revenue plan') && (
+        <Metrics stats={stats} data={data} go={go} />
+      )}
       {tab === 'Pipeline' &&
         (data.items.length ? (
           <AccountTable data={data} open={show} status={status} setStatus={setStatus} />
-        ) : (
+        ) : rep ? null : (
           <ProspectList data={data} mutate={load} busy={busy} />
         ))}
       {tab === 'Incoming' && (

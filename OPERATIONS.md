@@ -19,6 +19,7 @@ git init -b main
 git add .gitignore .github .dockerignore .env.example Dockerfile compose.yaml
 git add package.json package-lock.json index.html settings.json *.mjs src public scripts sources tests licenses
 git add *.md
+git add Foldline-Pitch.pdf Foldline-Pitch.pptx Foldline-Field-Guide.pdf
 git status --short
 git diff --cached --stat
 git diff --cached --check
@@ -33,7 +34,7 @@ git push -u origin main
 ```
 
 4. Under **Settings → Actions**, restrict actions to the pinned GitHub actions in the supplied workflow. Use read-only default permissions, disable creating or approving PRs and keep production secrets out of CI. The workflow builds and tests on pull requests, checks npm advisories and validates Compose. A push to main also builds a local image. There is no deployment step. Review Dependabot update PRs weekly. Require green checks and a second reviewer on main, revoke stale approvals, and disallow branch deletion and force pushes. Confirm available private-repository protections for your plan. If unavailable, restrict push access to maintainers and record independent reviews before merging.
-5. Give contractors the smallest necessary scope, preferably a separate component repository where they only need one component. No production database, customer records, mail credentials, direct server shell, shared passwords or unrestricted deployment access. Review changes to CI, access controls, lead sources and data migrations separately. Remove accounts and keys immediately on departure and inspect recent access. Keep final production approval with an authorised operator.
+5. Give engineering contractors the smallest necessary scope, preferably a separate component repository where they only need one component. No production database, customer records, mail credentials, direct server shell, shared passwords or unrestricted deployment access. Review changes to CI, access controls, lead sources and data migrations separately. Remove accounts and keys immediately on departure and inspect recent access. Keep final production approval with an authorised operator.
 
 ## Host configuration
 
@@ -41,7 +42,7 @@ Use a fully patched host, restricted operator accounts with MFA and SSH keys, en
 
 1. Copy `.env.example` to a restricted file outside the repository, such as `/etc/foldline/runtime.env`. Grant only the deployment operator access, mode 0600. A managed secret store can supply these variables instead. Fill the exact canonical HTTPS origin and a randomly generated, unique admin password using a password manager. Keep `SEARCH_INDEXING=false` on staging. Set it to `true` only for the public launch and re-create the web service to apply the change. Read [Search](SEARCH.md) for crawler, domain and Search Console checks. Keep team mail alerts off initially. Keep shell tracing off. Never share expanded Compose output, environment dumps or screenshots of secrets.
 2. The supplied Compose file binds only to host loopback on port 3000. Put one same-host TLS reverse proxy in front. Set TRUST_PROXY_HOPS to the actual trusted chain length. Replace untrusted forwarding headers at the first proxy. Restrict direct access. Preserve the Host, Origin and Authorization headers. Force HTTPS and redirect other hostnames. Disable caching of API calls and private pages. Omit query strings, tokens, cookies, personal data and body content from logs. Apply request size and rate limits. Activate HSTS after confirming certificates and rerouting work.
-3. Point A and, only if supported, AAAA records at the hosting endpoint. Verify the origin and certificate from another network, renew automatically and monitor expiry. Require named MFA access at the gateway for both /admin and /api/admin, including subpaths and equivalent encoded paths. Test that the gateway cannot be bypassed and the public booking and client routes remain accessible. The app has one team credential. It cannot provide per-user permissions on its own.
+3. Point A and, only if supported, AAAA records at the hosting endpoint. Verify the origin and certificate from another network, renew automatically and monitor expiry. Require named MFA access at the gateway for both `/admin` and `/api/admin`, including subpaths and equivalent encoded paths. Restrict reps to `/admin/rep` and `/api/admin/rep/` endpoints within these areas. Let the owner reach the protected materials under `/api/admin/rep/materials/` as well. Test that the gateway cannot be bypassed and public booking and client routes remain accessible. Test a setup link after gateway sign-in to ensure redirects preserve its fragment.
 4. Install Docker Engine and the Compose v2 plugin. From the checked-out release run the commands below. The helper is for a trusted Bash session. Do not copy real values into shell history.
 
 ```sh
@@ -69,7 +70,7 @@ snapshot=$(foldline_compose exec -T web node scripts/backup.mjs create) &&
   foldline_compose exec -T web node scripts/backup.mjs verify "$snapshot"
 ```
 
-The snapshot folder under BACKUP_DIR contains `foldline.sqlite` and `SHA256`. The online backup includes committed WAL data, enquiries, messages, published and draft articles, reservations, settings and sales records. The external environment, generated password file, binary assets and catalogue override are separate. Store necessary secrets in a managed vault. The digest checks accidental damage. Protect against malicious replacement with authenticated encryption and separate storage credentials. Ensure the app has enough free space for snapshot creation and compaction.
+The snapshot folder under BACKUP_DIR contains `foldline.sqlite` and `SHA256`. The online backup includes committed WAL data, enquiries, messages, published and draft articles, reservations, settings, sales records, rep password verifiers, setup link digests, assignments and activity. The external environment, generated password file, binary assets and catalogue override are separate. Store necessary secrets in a managed vault. The digest checks accidental damage. Protect against malicious replacement with authenticated encryption and separate storage credentials. Ensure the app has enough free space for snapshot creation and compaction.
 
 For a monthly restore drill, use a unique new volume on an isolated recovery host, load the verified snapshot folder into the snapshots volume with owner uid 1000, directories mode 0700 and files 0600 in the container. Use the matching application version. Set snapshot to the verified folder name. If the snapshots volume already contains the copy, the following performs a dry operational drill without changing the existing database.
 
@@ -81,7 +82,11 @@ FOLDLINE_VOLUME="foldline-rehearsal-$(date -u +%Y%m%d%H%M%S)" \
 
 For native Node, set DATA_DIR and BACKUP_DIR explicitly. Run `node scripts/backup.mjs create`, then `node scripts/backup.mjs verify SNAPSHOT_ID`. Restore with `DATA_DIR=/new/empty/location node scripts/backup.mjs restore SNAPSHOT_ID`. The restore rejects occupied destinations and verifies checksum, integrity and foreign keys before publishing the new database.
 
-For actual recovery, isolate and stop the old app first. Preserve its disk for reconciliation. Restore into a fresh volume, test offline, review sales suppression lists, erasures, link revocations, pending invitations and appointments made after the snapshot. Reapply intervening changes before reopening access. Set FOLDLINE_VOLUME to the verified recovered volume, start behind maintenance access controls and rerun smoke checks before accepting requests. Record elapsed recovery time, last verified transaction and sign-off.
+For actual recovery, isolate and stop the old app first. Preserve its disk for reconciliation. Restore into a fresh volume, test offline, review sales suppression lists, erasures, link revocations, pending invitations and appointments made after the snapshot. Reconcile rep access and assignments against independent records. Disable departed users, repeat intervening resets and replace affected links. A stale snapshot can restore old passwords or revive revoked links. Reapply intervening changes before reopening access. Set FOLDLINE_VOLUME to the verified recovered volume, start behind maintenance access controls and rerun smoke checks before accepting requests. Record elapsed recovery time, last verified transaction and sign-off.
+
+## Sales access review
+
+Follow [the Team procedure](BACKEND.md) for each person. Review active and pending accounts, assignments, last sign-ins and gateway logs against contracts at least monthly and at every departure. A sales role alone requires no repository, deployment, mailbox or owner credentials. Keep a restricted external record of approvals, changes and revocations. The owner sales API shows the latest 50 recorded account actions. Deleting the account removes its activity. The activity feed cannot establish who viewed a record or downloaded a file.
 
 ## Staffing and data boundaries
 

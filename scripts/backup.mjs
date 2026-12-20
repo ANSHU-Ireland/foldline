@@ -1,4 +1,4 @@
-// SQLite's online backup API includes committed WAL data. Credentials stay off the snapshot.
+// SQLite's online backup API includes committed WAL data. Protect snapshots as secrets. They include rep verifiers and hashed setup tokens.
 import { backup, DatabaseSync } from 'node:sqlite'
 import { createHash, randomBytes } from 'node:crypto'
 import { constants, createReadStream } from 'node:fs'

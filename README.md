@@ -2,13 +2,19 @@
 
 Foldline is a proposed Irish consultancy for AI implementation, workflow automation, integration and custom software. The name describes how separate steps in a business process can meet along a single line. The folded F appears on an illustrated docket scanner, service clipboard and order envelope. Each leads to the matching sample job.
 
+## Freelance sales · 20 December 2026
+
+Sign in as the owner at `/admin/sales#team`. In **Team**, create a login for each verified salesperson and share the single-use setup link privately. After activation select **Refresh team**, review the sales notes and assign accounts. Each person returns to `/admin/rep` with their own work email and password. See [onboarding and offboarding](BACKEND.md) and [hosting controls](OPERATIONS.md) before granting access. Never share the owner password or the full release archive with a rep.
+
+Use **Funnel** to inspect progress and **Pitch kit** to practise a buyer scenario, compare suppliers and answer objections. The [buyer PDF](Foldline-Pitch.pdf) is for approved conversations. Keep the [slides with speaker notes](Foldline-Pitch.pptx), [printable field guide](Foldline-Field-Guide.pdf), [editable guide](FREELANCE-SALES.md) and [competitive research](COMPETITIVE-RESEARCH.md) internal. Check the static files against current prices and terms after changes. Reps hand qualified opportunities to the owner for proposals and signing. A signed one-off project counts as won work and contributes €0 to ARR.
+
 ## Branding and search · 19 December 2026
 
 The homepage links three physical examples to working software simulations. The hardware is illustrative. Seven service and industry guides answer buyer questions using the live fees. Their related reading links appear while the selected articles are published. Use `src/buyers.js` to update the examples.
 
 - Under **Admin → Website → Engineering network**, confirm individual experience, availability and consent before using an employer name. The initial text reflects the founder’s description of prospective contributors. Clear any unsupported field. Clearing all four removes the strip and the employer paragraph. The optional project lead appears on `/about#team` once both name and bio are filled. Treat these fields as public.
 - See [Search and launch checks](SEARCH.md) before going live. Keep the staging switch off. The production server can publish canonical URLs, sharing cards and structured data with the real business origin. The public search policy allows Googlebot and OAI-SearchBot and excludes GPTBot separately. Approval by a search service and search positions cannot be predicted.
-- [Current security record](SECURITY.md) links to the latest automated results in `evidence/brand/` in the ZIP. Earlier release evidence and the original usability workbook are preserved. [Mobile screenshot](evidence/brand/home390.png) · [About](evidence/brand/about.png) · [Pricing example](evidence/brand/example.png) · [Blog](evidence/brand/blog.png)
+- [Security record](SECURITY.md) covers the test evidence in the ZIP. Earlier release evidence and the original usability workbook are preserved. [Mobile screenshot](evidence/brand/home390.png) · [About](evidence/brand/about.png) · [Pricing example](evidence/brand/example.png) · [Blog](evidence/brand/blog.png)
 
 ## Sales release · 18 December 2026
 
@@ -51,7 +57,7 @@ Run the Node server for the whole site. It serves the React pages, built assets,
 - Visitors choose a service or pricing option and book a call at `/book`. A message without an appointment is available at `/contact`. A booked slot disappears from availability. Concurrent submissions for a slot cannot both succeed.
 - The receipt offers a private conversation link. The client must save it. It grants access to the individual conversation without an account. No client email or SMS is sent. The team can replace a lost link after verifying the client. A replaced link immediately stops working.
 - The client and team can reply in the portal and view the appointment. Clients with a phone number can move or cancel a future booking. The team can also move or release it. Confirm any changes with the client. The portal refreshes periodically while visible.
-- The inbox is the primary record. Optional staff-only Resend alerts are disabled by default. There is one shared team login. For a larger rollout, protect team access with individual sign-ins and MFA at the hosting layer.
+- The owner inbox is the primary record. Optional staff-only Resend alerts are disabled by default. Sales logins cannot open the inbox. Protect all staff routes and APIs with individual sign-ins and MFA at the hosting layer.
 
 ## Demo and blog
 
@@ -75,7 +81,7 @@ The research covers the public sales process. The software, artwork and copy are
 
 - `settings.json` and `src/content.js` hold the initial public text. Published database values override corresponding defaults. `src/Site.jsx` contains the rest of the pages and privacy notice. `src/Contact.jsx` and `src/Portal.jsx` contain the two client paths and team workspace.
 - `server.mjs` stores enquiries in SQLite. Set `DATA_DIR` to persistent storage outside the public directory. Set `PUBLIC_ORIGIN` to the canonical HTTPS origin at launch to enable the origin checks, secure cookies, canonical links and public sitemap.
-- Run `npm test` to build and test. To exercise the site in a browser, install Python Playwright and Chromium, then run `python tests/public.py` and `python tests/portal.py`. The first writes evidence/public.json. The second runs a complete client and admin journey. The tests use disposable databases. Team email delivery is mocked. Run `npm run check:launch` in the target production environment before rollout.
+- Run `npm test` to build and test. Install Python Playwright and Chromium for the browser checks. Run `python tests/public.py`, `python tests/portal.py`, `python tests/sales.py` and `python tests/reps.py` to exercise public pages, the client portal, owner sales workflow and individual rep accounts. The tests use disposable databases. Team email delivery is mocked. Run `npm run check:launch` in the target production environment before rollout.
 - Fonts are self-hosted through Fontsource. The interface uses Lucide icons and the Xero and Shopify marks from Simple Icons. Relevant notices are under `licenses/`. Product names and marks belong to their owners.
 
 ## Artwork

@@ -21,7 +21,7 @@ const groups = [
   'dist',
 ]
 const top =
-  /^(?:[\w-]+\.(?:md|mjs)|(?:package(?:-lock)?|settings)\.json|index\.html|\.env\.example|\.gitignore|\.dockerignore|Dockerfile|compose\.yaml|Foldline[-\w. ]*\.(?:html|xlsx|pdf|png))$/
+  /^(?:[\w-]+\.(?:md|mjs)|(?:package(?:-lock)?|settings)\.json|index\.html|\.env\.example|\.gitignore|\.dockerignore|Dockerfile|compose\.yaml|Foldline[-\w. ]*\.(?:html|xlsx|pdf|pptx|png))$/
 const privateName =
   /^(?:\.env(?:\..*)?|\.git|data|scratch|backups?|node_modules|admin-password\.txt|.*\.(?:sqlite.*|db(?:-.*)?|pem|key|p12|pfx|kdbx))$/i
 const browserFile =
@@ -41,7 +41,7 @@ const signatures = [
   /\b(?:re_[A-Za-z0-9_-]{20,}|[sr]k_live_[A-Za-z0-9]{16,}|sk-(?:proj-)?[A-Za-z0-9_-]{28,})/,
   /\b(?:AIza[\w-]{35}|xox[baprs]-[A-Za-z0-9-]{20,}|ya29\.[\w.-]{30,})/,
   /\bBearer\s+[-\w.~+/=]{28,}/i,
-  /\/(?:client|book)#(?:[\w-]+=)?[\w-]{43}\b/,
+  /\/(?:client|book|admin\/rep)#(?:[\w-]+=)?[\w-]{43}\b/,
   /(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s/@:]+:[^\s/@]+@/i,
 ]
 function scan(path, contents) {

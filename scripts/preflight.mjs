@@ -74,6 +74,8 @@ try {
       'sales_accounts',
       'sales_blocklist',
       'sales_config',
+      'sales_reps',
+      'sales_activity',
     ].every((name) => db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").get(name)),
     'Business, messaging, calendar and publishing tables exist.',
   )

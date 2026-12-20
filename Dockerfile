@@ -18,6 +18,7 @@ RUN --mount=type=bind,from=build,source=/app,target=/compiled \
     cp -R /compiled/node_modules/react /compiled/node_modules/react-dom \
       /compiled/node_modules/scheduler /compiled/node_modules/lucide-react node_modules/ && \
     cp -R /compiled/dist /compiled/render /compiled/scripts /compiled/sources /compiled/licenses . && \
+    cp /compiled/Foldline-Pitch.* /compiled/Foldline-Field-Guide.pdf /compiled/FREELANCE-SALES.md /compiled/COMPETITIVE-RESEARCH.md . && \
     cp /compiled/package.json /compiled/settings.json /compiled/*.mjs . && \
     cp /compiled/src/*.js src/ && chmod -R a+rX /app
 USER node

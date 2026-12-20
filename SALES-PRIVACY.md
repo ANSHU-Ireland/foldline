@@ -1,6 +1,6 @@
 # Sales and client data in Ireland
 
-Operating policy for Foldline · 18 December 2026 · Republic of Ireland
+Operating policy for Foldline · 20 December 2026 · Republic of Ireland
 
 **A place on the lead list shows a possible company fit. It gives no permission to contact a person, book a call or announce a client relationship.** Automate the research and scheduling steps. Keep the decision to approach someone with a named member of the team.
 
@@ -19,6 +19,13 @@ This is a proposed operating policy. Some checks below require people and host c
 | An engineer is fixing a problem | Engineering lead | Provide synthetic tickets, code and test fixtures. No production inbox, conversation links, live lead exports, databases, customer documents or administrative credentials by default. |
 
 **For the first release** use inbound enquiries, requested introductions, events with opt-in and public content. Keep promotional sending disabled. A drafted message, external email client or downloadable file still needs a permission check before use. Never send an unsolicited marketing email just to ask for permission. Keep operational replies, appointment details and account notices free of offers, tracking pixels and private conversation links in third-party calendars.
+
+### Freelance sales access
+
+- Before assignment, verify the rep’s identity, role, access location, confidentiality obligations and authorised devices. Agree processing terms and any required transfer safeguards. Give the rep a privacy notice covering name, work email, login status, last sign-in, assignments, activity and any performance review. Set a retention and rights process for those records. Disabling a login preserves the staff record.
+- Review every account before sharing. The current assignee sees prior sales notes, recorded contact details, permission evidence, deal values and relevant booking details. Keep private inbox content, confidential contract references, health information and unnecessary personal detail out of sales fields. Record short evidence references. Recheck permission before changing the contact person or channel.
+- Screen-share only the public demo. Send only the approved buyer material when requested. Keep the internal research, speaker notes, lead lists and access links private. Never copy buyer details into personal spreadsheets, unmanaged tools or prompts.
+- When work ends, follow [the offboarding steps](BACKEND.md), verify return or deletion of local copies and review recent activity for unexpected access. Reassignment changes who may see the account. It confers no new contact permission. Apply the overseas access review below to any rep working outside the EEA.
 
 ### Why these limits
 

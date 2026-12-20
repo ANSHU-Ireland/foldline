@@ -1,0 +1,296 @@
+.portal .rep-login header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 82px;
+}
+.portal .rep-login main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--p-line);
+  width: min(1060px, 100%);
+  margin: clamp(22px, 6vh, 80px) auto;
+}
+.portal .rep-login section {
+  padding: clamp(34px, 5.1vw, 76px);
+  align-self: center;
+}
+.portal .rep-login h1 {
+  margin: 30px 0 14px;
+  font-size: clamp(34px, 3.8vw, 52px);
+}
+.portal .rep-login form {
+  display: grid;
+  gap: 20px;
+  margin: 30px 0;
+}
+.portal .rep-login form .p-button {
+  margin-top: 4px;
+  padding: 15px 20px;
+  justify-content: space-between;
+}
+.portal .rep-login small {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.rep-login small svg {
+  transform: translateY(2px);
+}
+.portal .rep-login aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(#30322c 1px, transparent 1px) center / 18px 18px,
+    #1b1c19;
+  color: #fff;
+  padding: 38px 44px 48px;
+}
+.portal .rep-login aside img {
+  width: 84%;
+  max-height: 360px;
+  height: auto;
+  object-fit: contain;
+  margin: auto;
+  filter: drop-shadow(0 18px 15px #0004);
+}
+.portal .rep-login aside .p-label {
+  color: #d5d5cd;
+}
+.portal .rep-login aside h2 {
+  margin-top: 18px;
+  font-size: clamp(32px, 3.4vw, 47px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+.rep-header .p-limit > span {
+  margin-left: auto;
+  margin-right: 18px;
+  font-weight: 560;
+}
+.rep-header small {
+  display: block;
+}
+.portal .p-signin .seller-link {
+  display: flex;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--p-line);
+}
+@media (max-width: 740px) {
+  .portal .rep-login main {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 10px auto 28px;
+  }
+  .portal .rep-login section {
+    padding: 32px 22px;
+  }
+  .portal .rep-login header {
+    height: 72px;
+  }
+  .portal .rep-login aside {
+    padding: 20px 24px;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 8px;
+  }
+  .portal .rep-login aside .p-label {
+    font-size: 9px;
+  }
+  .portal .rep-login aside h2 {
+    font-size: 24px;
+    margin-top: 10px;
+  }
+  .portal .rep-login aside img {
+    width: 32%;
+    margin: 0;
+  }
+  .rep-header .p-limit > span {
+    display: none;
+  }
+  .portal .rep-login header a.p-text {
+    font-size: 12px;
+  }
+}
+.portal .sales .rep-next {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px var(--p-pad);
+  width: 100%;
+  margin-bottom: 22px;
+}
+.portal .rep-next strong {
+  margin-right: auto;
+}
+.portal .sales .rep-next:hover {
+  border-color: #ff5617;
+}
+.portal .rep-ready {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+.portal .rep-ready p {
+  max-width: 62ch;
+}
+.portal .rep-ready img {
+  object-fit: contain;
+  max-width: 30%;
+  height: auto;
+}
+.portal .funnel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+.portal .funnel section {
+  min-width: 0;
+}
+.portal .funnel > div:last-child {
+  grid-column: 1 / -1;
+}
+.portal .f-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.portal .f-head h2 {
+  margin-right: auto;
+}
+.portal .f-head select {
+  width: auto;
+  max-width: 100%;
+  font-size: 14px;
+  max-inline-size: min(100%, 240px);
+}
+.portal .funnel p {
+  font-size: 14px;
+}
+.portal .f-bars button,
+.portal .f-record {
+  display: grid;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  grid-template-columns: 116px 1fr 38px 42px;
+  border-top: 1px solid var(--p-line);
+  padding: 13px 6px;
+  font-size: 14px;
+}
+.portal .f-bars button strong,
+.portal .f-bars button small {
+  text-align: right;
+}
+.portal .f-bars button:hover,
+.portal .f-record:hover {
+  background: #f8f8f6;
+}
+.portal .f-bars [aria-pressed='true'] {
+  background: #fff4ec;
+  color: #983009;
+  font-weight: 600;
+}
+.portal .f-bar {
+  display: block;
+  background: #eeefec;
+  height: 12px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.portal .f-bar i {
+  display: block;
+  background: #252721;
+  height: 100%;
+}
+.portal [aria-pressed='true'] .f-bar i {
+  background: var(--orange);
+}
+.portal .f-record {
+  grid-template-columns: 1fr auto 16px;
+}
+.portal .f-record span {
+  color: var(--p-sub);
+  font-size: 13px;
+}
+.portal .f-totals,
+.portal .f-goals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  background: #f5f5f2;
+  padding: 20px;
+  border-radius: 7px;
+  margin-top: 20px;
+}
+.portal .f-goals {
+  grid-template-columns: repeat(6, 1fr);
+  margin-bottom: 20px;
+}
+.portal .f-totals strong,
+.portal .f-goals strong {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.portal .sales .rep-context {
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--p-sub);
+}
+.portal .sales .rep-context .p-text {
+  margin-top: 8px;
+  white-space: normal;
+}
+@media (max-width: 940px) {
+  .portal .funnel {
+    grid-template-columns: 100%;
+  }
+  .portal .f-goals {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 610px) {
+  .portal .sales .rep-next {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: 1fr auto;
+  }
+  .portal .sales .rep-next span,
+  .portal .sales .rep-next strong {
+    grid-column: 1;
+  }
+  .portal .sales .rep-next svg {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .portal .rep-ready img {
+    display: none;
+  }
+  .portal .f-bars button {
+    grid-template-columns: 94px 1fr 26px 35px;
+    gap: 6px;
+    padding: 12px 0;
+    font-size: 13px;
+  }
+  .portal .f-goals {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .portal .f-totals strong,
+  .portal .f-goals strong {
+    font-size: 19px;
+  }
+  .portal .f-head select {
+    width: 100%;
+    max-inline-size: 100%;
+  }
+}

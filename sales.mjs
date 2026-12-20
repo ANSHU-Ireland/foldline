@@ -1,6 +1,7 @@
 import { randomBytes, createHash } from 'node:crypto'
 import { today, addDays } from './appointments.mjs'
-import { stages, channels, rates, threshold, permissions } from './src/sales-plan.js'
+import { stages, channels, rates, threshold, permissions, projects, topicFor } from './src/sales-plan.js'
+import { battlecards, pitchGuide } from './playbook.mjs'
 import { catalogue, discover } from './lead-source.mjs'
 
 const hash = (s) => createHash('sha256').update(s).digest('hex')
@@ -14,6 +15,7 @@ const dayMS = 86400000
 const empty = {
   stage: 'Research',
   plan: '',
+  project: '',
   fee: 0,
   extras: 0,
   value: 0,
@@ -34,8 +36,20 @@ const empty = {
   decision: '',
   impact: '',
   contact: '',
+  rival: '',
+  evaluation: '',
 }
-export function createSales({ db, check, field, write, slots, createEnquiry, updateEnquiry }) {
+export function createSales({
+  db,
+  check,
+  field,
+  write,
+  slots,
+  createEnquiry,
+  updateEnquiry,
+  reps,
+  settings,
+}) {
   db.exec(`
  CREATE TABLE IF NOT EXISTS sales_accounts(
  id INTEGER PRIMARY KEY AUTOINCREMENT, identity TEXT UNIQUE NOT NULL, company TEXT NOT NULL, lookup TEXT UNIQUE NOT NULL,
@@ -48,12 +62,42 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
  CREATE UNIQUE INDEX IF NOT EXISTS sales_contracts ON sales_accounts(lower(trim(json_extract(details,'$.reference'))))
  WHERE length(trim(json_extract(details,'$.reference')))>0;
  `)
+  // A legacy free-text owner is never treated as authority to read a record.
+  if (
+    !db
+      .prepare('PRAGMA table_info(sales_accounts)')
+      .all()
+      .some((c) => c.name === 'repId')
+  ) {
+    db.exec('ALTER TABLE sales_accounts ADD COLUMN repId INTEGER REFERENCES sales_reps(id)')
+  }
+  db.exec(`
+    CREATE INDEX IF NOT EXISTS sales_rep_accounts ON sales_accounts(repId);
+    CREATE TABLE IF NOT EXISTS sales_activity (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      accountId INTEGER NOT NULL REFERENCES sales_accounts(id) ON DELETE CASCADE,
+      actor INTEGER REFERENCES sales_reps(id), assigned INTEGER REFERENCES sales_reps(id),
+      operation TEXT NOT NULL, stage TEXT NOT NULL, at TEXT NOT NULL
+    ) STRICT;
+    CREATE INDEX IF NOT EXISTS sales_activity_account ON sales_activity(accountId);
+  `)
+  const record = (id, actor, verb) => {
+    db.prepare(
+      `INSERT INTO sales_activity (accountId,actor,assigned,operation,stage,at)
+      SELECT id,?,repId,?,json_extract(details,'$.stage'),? FROM sales_accounts WHERE id=?`,
+    ).run(actor?.id ?? null, verb, new Date().toISOString(), id)
+  }
   const row = (id) => db.prepare('SELECT * FROM sales_accounts WHERE id=?').get(id)
   const flatten = (r) => ({
     id: r.id,
     company: r.company,
     ...JSON.parse(r.facts),
+    rival: '',
+    evaluation: '',
+    project: '',
     ...JSON.parse(r.details),
+    repId: r.repId,
+    hasEnquiry: !!r.enquiryId,
     revision: r.revision,
     updated: r.updated,
     enquiryId: r.enquiryId,
@@ -67,13 +111,28 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
         '{"enabled":false,"sector":"","county":"","limit":38}',
     )
   const saveRule = (r) => db.prepare('INSERT OR REPLACE INTO sales_config VALUES(1,?)').run(JSON.stringify(r))
-  const getAll = () =>
-    db
+  function getAll(rep) {
+    const rows = db
       .prepare(
-        'SELECT a.*,e.slot,length(e.phone)>0 AS hasPhone FROM sales_accounts a LEFT JOIN enquiries e ON e.id=a.enquiryId ORDER BY a.updated DESC,a.id DESC',
+        `SELECT a.*,e.slot,length(e.phone)>0 AS hasPhone,e.phone AS callPhone,e.name AS callName
+      FROM sales_accounts a LEFT JOIN enquiries e ON e.id=a.enquiryId
+      WHERE (? IS NULL OR a.repId=?) ORDER BY a.updated DESC,a.id DESC`,
       )
-      .all()
-      .map(flatten)
+      .all(rep?.id ?? null, rep?.id ?? null)
+    return rows.map((r) => {
+      const a = flatten(r)
+      if (!rep) return a
+      // Only the assigned sales record is shared. The service thread and
+      // contractual reference always stay with the owner.
+      delete a.reference
+      delete a.enquiryId
+      if (a.slot && a.stage === 'Booked' && !a.blocked && a.permission !== 'Unverified') {
+        a.callName = r.callName
+        a.callPhone = r.callPhone
+      }
+      return a
+    })
+  }
   const isBlocked = (key) => !!db.prepare('SELECT 1 FROM sales_blocklist WHERE digest=?').get(hash(key))
   const byName = (company) => db.prepare('SELECT id FROM sales_accounts WHERE lookup=?').get(normal(company))
   const text = (x, max = 200, required = false) => {
@@ -240,7 +299,12 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
       d.agreedOn = today(new Date(e.createdAt))
       if (!e.slot) d.permission = 'Enquiry reply only'
     }
-    if (!d.plan && e.service.startsWith('Managed ') && Object.hasOwn(rates, e.service.slice(8))) {
+    if (
+      !d.project &&
+      !d.plan &&
+      e.service.startsWith('Managed ') &&
+      Object.hasOwn(rates, e.service.slice(8))
+    ) {
       d.plan = e.service.slice(8)
       d.fee = rates[d.plan]
     }
@@ -274,6 +338,13 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
   }
   function change(r, d, i) {
     const { stage, plan, channel, permission } = i
+    const project = i.project ?? d.project ?? ''
+    check(
+      typeof project === 'string' && (!project || (!plan && Object.hasOwn(projects, project))),
+      'Choose just one service.',
+    )
+    if (d.history.Signed) check((d.project || '') === project, 'The signed service type cannot change.')
+    check(!(d.project && d.history.Signed), 'The one-off order has already been accepted.')
     check(typeof plan === 'string', 'Choose a valid service.')
     check(
       stages.includes(stage) &&
@@ -289,6 +360,7 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
     const ending = ['Ended', 'Lost'].includes(stage)
     const x = {
       ...d,
+      project,
       stage,
       plan,
       channel,
@@ -300,6 +372,8 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
       due: date(i.due),
       next: text(i.next, 240),
       notes: text(i.notes, 2400),
+      rival: text(i.rival ?? d.rival ?? '', 64),
+      evaluation: text(i.evaluation ?? d.evaluation ?? '', 480),
       proof: text(i.proof, 300),
       agreedOn: date(i.agreedOn),
       reasonLost: text(i.reasonLost, 300),
@@ -311,6 +385,7 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
       start: date(i.start),
       end: date(i.end),
     }
+    check(!x.rival || battlecards.some((card) => card.name === x.rival), 'Choose a comparison from the list.')
     check(!x.agreedOn || x.agreedOn <= today(), 'The permission date cannot be in the future.')
     check(!x.contact || !isBlocked('mail:' + x.contact), 'This contact has opted out.')
     if (permission !== permissions[0] && !x.blocked) permit(x)
@@ -331,14 +406,20 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
         x.problem && x.decision && x.impact && x.value > 0 && x.owner,
         'Record the problem, impact, annual value, decision process and owner.',
       )
-      check(x.plan && x.fee, 'Choose a monthly service and enter its fee.')
+      check((x.plan || x.project) && x.fee, 'Choose a service and enter its fee.')
       check(
-        x.value >= threshold(x) || x.notes.length >= 25,
+        x.value >= (x.project ? x.fee + x.extras : threshold(x)) || x.notes.length >= 25,
         'The business case falls below the guide. Record a considered exception in the notes or suggest a smaller project.',
       )
     }
     if (stage === 'Proposal') check(d.history.Qualified, 'Qualify the opportunity before proposing terms.')
     if (signed) {
+      if (x.project) {
+        check(x.start && x.start <= today(), 'Enter the date the buyer accepted the order.')
+        x.end = x.start
+        x.next = ''
+        x.due = ''
+      }
       check(
         d.history.Proposal && x.reference && x.start && x.end && x.start <= x.end,
         'Record the proposal, contract reference and service dates first.',
@@ -347,7 +428,7 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
         /^[A-Za-z0-9._/-]+$/.test(x.reference),
         'Use letters, numbers, dots, slashes or hyphens for the contract reference.',
       )
-      check(i.confirmed === true, 'Confirm the recurring contract has been signed.')
+      check(i.confirmed === true, 'Confirm the order or service agreement has been signed.')
     }
     if (d.history.Signed)
       check(
@@ -408,6 +489,103 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
       if (next) picks.push(next)
     }
     return [...new Map([...picks, ...list].map((a) => [a.key, a])).values()].slice(0, 6)
+  }
+  function assign(i) {
+    const target =
+      i.repId === null
+        ? null
+        : Number.isSafeInteger(i.repId) &&
+          db.prepare("SELECT id,name FROM sales_reps WHERE id=? AND status='active'").get(i.repId)
+    check(target || i.repId === null, 'Choose an active representative or return the account to Foldline.')
+    check(
+      Array.isArray(i.accounts) && i.accounts.length > 0 && i.accounts.length <= 100,
+      'Choose between 1 and 100 accounts.',
+    )
+    for (const entry of i.accounts) {
+      const current = Number.isSafeInteger(entry?.id) && row(entry.id)
+      check(
+        current && current.revision === entry.revision,
+        'An account changed. Refresh and check your selection.',
+        409,
+      )
+      check(current.repId !== i.repId, 'Choose a different assignment.')
+      const d = JSON.parse(current.details)
+      check(!target || !d.blocked, 'Blocked accounts can only be returned to Foldline.')
+      d.owner = target?.name || 'Foldline'
+      save(current, d) // Changes the revision and invalidates outstanding buyer links.
+      db.prepare('UPDATE sales_accounts SET repId=? WHERE id=?').run(i.repId, entry.id)
+      record(entry.id, null, 'assign')
+    }
+    return { assigned: i.accounts.length }
+  }
+  function scopedAction(i, rep) {
+    if (i.action === 'assign' && !rep) return assign(i)
+    if (rep) {
+      check(
+        ['add', 'save', 'invite', 'revoke', 'book', 'block'].includes(i.action),
+        'Only the owner can do that.',
+        403,
+      )
+      if (i.action !== 'add') {
+        const r =
+          Number.isSafeInteger(i.id) &&
+          db.prepare('SELECT * FROM sales_accounts WHERE id=? AND repId=?').get(i.id, rep.id)
+        check(r, 'Account unavailable. Refresh your list.', 404)
+        const d = JSON.parse(r.details)
+        if (i.action === 'save') {
+          const allowed = {
+            Research: ['Research', 'Ready', 'Lost'],
+            Ready: ['Ready', 'Held', 'Lost'],
+            Booked: ['Booked', 'Held', 'Lost'],
+            Held: ['Held', 'Qualified', 'Lost'],
+            Qualified: ['Qualified'],
+          }
+          check(
+            !d.blocked && allowed[d.stage]?.includes(i.changes?.stage),
+            'This stage needs the Foldline owner.',
+            403,
+          )
+          check(
+            !i.changes.reference && !i.changes.start && !i.changes.end,
+            'Only the owner can enter terms.',
+            403,
+          )
+          // A rep can estimate at list price. Only the owner can negotiate a fee.
+          const plan = i.changes.plan
+          check(typeof plan === 'string', 'Choose a valid service.')
+          const project = i.changes.project ?? d.project ?? ''
+          check(
+            typeof project === 'string' && (!project || Object.hasOwn(projects, project)),
+            'Choose a valid project.',
+          )
+          const fee =
+            plan === d.plan && project === (d.project || '')
+              ? d.fee
+              : project
+                ? Number(settings()[project])
+                : Object.hasOwn(rates, plan)
+                  ? rates[plan]
+                  : 0
+          i = { ...i, changes: { ...i.changes, fee, reference: '', owner: rep.name } }
+        }
+      }
+    } else if (i.action === 'save' && Number.isSafeInteger(i.id)) {
+      const r = row(i.id)
+      if (r?.repId) i = { ...i, changes: { ...i.changes, owner: JSON.parse(r.details).owner } }
+    }
+    const result = action(i)
+    if (rep && i.action === 'add') {
+      const r = row(result.id)
+      const d = JSON.parse(r.details)
+      d.owner = rep.name
+      db.prepare('UPDATE sales_accounts SET repId=?,details=? WHERE id=?').run(
+        rep.id,
+        JSON.stringify(d),
+        r.id,
+      )
+    }
+    if (result.id) record(result.id, rep, i.action)
+    return result
   }
   function action(i) {
     if (i.action === 'pick') {
@@ -529,7 +707,7 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
           company: r.company,
           phone: i.phone,
           slot: i.slot,
-          service: d.plan ? 'Managed ' + d.plan : 'Managed service',
+          service: topicFor(d),
           message: 'Call agreed directly with the team. Appointment entered by Foldline.',
         }
         const made = createEnquiry(input, randomBytes(32).toString('base64url'), true)
@@ -541,9 +719,32 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
   return {
     consume,
     bookingChanged,
-    handle(method, i) {
+    revokeAssigned(repId) {
+      db.prepare('UPDATE sales_accounts SET invite=NULL,expiry=NULL,revision=revision+1 WHERE repId=?').run(
+        repId,
+      )
+    },
+    handle(method, i, rep = null) {
       check(method === 'GET' || method === 'POST', 'Unsupported method.', 405)
-      const result = method === 'POST' ? write(() => action(i)) : {}
+      const result = method === 'POST' ? write(() => scopedAction(i, rep)) : {}
+      const { reviewPrice, automationPrice, softwarePrice } = settings()
+      const shared = {
+        ...result,
+        items: getAll(rep),
+        day: today(),
+        slots: slots(),
+        prices: { reviewPrice, automationPrice, softwarePrice },
+        battlecards,
+        pitch: pitchGuide,
+      }
+      if (rep) {
+        let credit = { unavailable: true }
+        try {
+          const { source, sourceUrl, asOf, licence, attribution } = catalogue()
+          credit = { source, sourceUrl, asOf, licence, attribution }
+        } catch {}
+        return { ...shared, rep, catalogue: credit }
+      }
       let cat, suggestions
       try {
         cat = catalogue()
@@ -559,13 +760,18 @@ export function createSales({ db, check, field, write, slots, createEnquiry, upd
         suggestions = []
       }
       return {
-        ...result,
-        items: getAll(),
+        ...shared,
+        reps: reps.list(),
+        activity: db
+          .prepare(
+            `SELECT a.operation,a.stage,a.actor,a.assigned,a.at,a.accountId,s.company
+          FROM sales_activity a JOIN sales_accounts s ON s.id=a.accountId
+          ORDER BY a.id DESC LIMIT 50`,
+          )
+          .all(),
         preview: suggestions,
         catalogue: cat,
         rule: rules(),
-        day: today(),
-        slots: slots(),
       }
     },
   }
