@@ -21,7 +21,7 @@ const groups = [
   'dist',
 ]
 const top =
-  /^(?:[\w-]+\.(?:md|mjs)|(?:package(?:-lock)?|settings)\.json|index\.html|\.env\.example|\.gitignore|\.dockerignore|Dockerfile|compose\.yaml|Foldline[-\w. ]*\.(?:html|xlsx|pdf|pptx|png))$/
+  /^(?:[\w-]+\.(?:md|mjs)|(?:package(?:-lock)?|settings)\.json|index\.html|\.env\.example|\.gitignore|\.dockerignore|Dockerfile|(compose|render)\.yaml|Foldline[-\w. ]*\.(?:html|xlsx|pdf|pptx|png))$/
 const privateName =
   /^(?:\.env(?:\..*)?|\.git|data|scratch|backups?|node_modules|admin-password\.txt|.*\.(?:sqlite.*|db(?:-.*)?|pem|key|p12|pfx|kdbx))$/i
 const browserFile =

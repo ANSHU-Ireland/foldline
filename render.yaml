@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: foldline
+    runtime: node
+    region: frankfurt
+    plan: starter
+    numInstances: 1
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev --ignore-scripts --no-fund --no-audit && npm run build && npm run security
+    startCommand: node scripts/start-render.mjs
+    healthCheckPath: /api/settings
+    disk:
+      name: foldline-state
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24.22.3"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: "0.0.0.0"
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: DATA_DIR
+        value: /var/data/live
+      - key: BACKUP_DIR
+        value: /var/data/snapshots
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: SEARCH_INDEXING
+        value: "false"
+      - key: TEAM_ALERTS
+        value: "false"
