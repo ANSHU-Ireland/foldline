@@ -503,7 +503,6 @@ function NextStep({ item, path }) {
       'professional-services': 'Where do new files stall?',
     }[item?.slug] ||
     {
-      '/demo': 'Try this with your own process.',
       '/about': 'Meet the person responsible.',
       '/managed': 'Choose one process to monitor.',
       '/': 'Where does the paperwork pile up?',

@@ -1,3 +1,5 @@
+import Desk from './Desk.jsx'
+import { desks, enquiry } from './deskRules.js'
 import React, { useState, useRef } from 'react'
 import {
   ArrowRight,
@@ -156,6 +158,11 @@ export function DemoIntro() {
         <a href="/demo" className="button black">
           Try the demo <Play size={16} fill="currentColor" />
         </a>
+        <p>
+          <a className="textlink" href="/demo?example=delivery&mode=desk">
+            Change the figures yourself <ArrowRight size={16} />
+          </a>
+        </p>
         <p className="fine">No sign-up. No customer data needed.</p>
       </div>
       <div className="teaser-art">
@@ -174,7 +181,10 @@ const currency = (n) =>
   }).format(n)
 const number = (n) => n.toLocaleString('en-IE', { maximumFractionDigits: 1 })
 const initial = { jobs: 60, minutes: 4, hourly: 30, weeks: 46, monthly: 60 }
-export function Calculator({ fee }) {
+export function Calculator({ fee, kind, desk }) {
+  const service = desks[kind].service
+  const to = (path) => (desk ? enquiry(kind, path) : path + '?service=' + encodeURIComponent(service))
+
   const [values, set] = useState(initial)
   const { hours, net, months, invalid } = estimate(values, fee)
   return (
@@ -214,7 +224,9 @@ export function Calculator({ fee }) {
           </button>
         </div>
         <div className="estimate">
-          <div className="mono">One task · {currency(fee)} set-up ex VAT</div>
+          <div className="mono">
+            {service} · from {currency(fee)} set-up ex VAT
+          </div>
           <div className="estimate-data" aria-live="polite" aria-atomic="true">
             {invalid ? (
               <p>Please check the highlighted figures.</p>
@@ -266,16 +278,17 @@ export function Calculator({ fee }) {
         <summary>How we work it out</summary>
         <p>
           Jobs per week × minutes saved × working weeks ÷ 60 gives annual hours saved. We multiply by the cost
-          per hour and subtract 12 months of software fees. We divide the starting price for task automation
+          per hour and subtract 12 months of software fees. We divide the starting price for{' '}
+          {service.toLowerCase()}
           by the remaining monthly value to estimate payback. It excludes VAT, any separate review, extra work
           and financing costs.
         </p>
       </details>
       <div className="actions">
-        <a className="button black" href="/book?service=Task%20automation">
+        <a className="button black" href={to('/book')}>
           Book a free call <ArrowUpRight size={17} />
         </a>
-        <a className="textlink" href="/contact?service=Task%20automation">
+        <a className="textlink" href={to('/contact')}>
           Ask about your figures <ArrowRight size={16} />
         </a>
         <button className="textlink printdemo" onClick={() => window.print()}>
@@ -289,6 +302,14 @@ export function Calculator({ fee }) {
 export function Demo({ settings, search }) {
   const query = new URLSearchParams(search).get('example')
   const [kind, pick] = useState(Object.hasOwn(examples, query) ? query : 'delivery')
+  const [desk, showDesk] = useState(new URLSearchParams(search).get('mode') === 'desk')
+  function switchMode(on) {
+    const url = new URL(location.href)
+    if (on) url.searchParams.set('mode', 'desk')
+    else url.searchParams.delete('mode')
+    history.replaceState(null, '', url)
+    showDesk(on)
+  }
   const [stage, set] = useState('source')
   const item = examples[kind]
   const worked = stage === 'draft',
@@ -314,7 +335,21 @@ export function Demo({ settings, search }) {
             Estimate your savings <ArrowDown size={16} />
           </a>
         </div>
-        <p>Pick a fictional job and decide what happens next. This is a simulation. Nothing is sent.</p>
+        <p>
+          Pick a fictional job.{' '}
+          {desk
+            ? 'Change the figures to see the result straight away.'
+            : 'Follow the steps or try your own figures.'}{' '}
+          Nothing is sent.
+        </p>
+        <div className="ds-mode" role="group" aria-label="Demo mode">
+          <button aria-pressed={!desk} onClick={() => switchMode(false)}>
+            Guided example
+          </button>
+          <button aria-pressed={desk} onClick={() => switchMode(true)}>
+            Try your own figures
+          </button>
+        </div>
         <div className="lab-tabs" role="group" aria-label="Sample job">
           {Object.entries(examples).map(([id, e]) => (
             <button
@@ -332,77 +367,90 @@ export function Demo({ settings, search }) {
             </button>
           ))}
         </div>
-        <div className="workbench" data-stage={stage} key={kind}>
-          <div className="lab-paper" key={worked ? 'draft' : 'source'}>
-            <Paper item={item} result={worked} />
-          </div>
-          <div className="decision" ref={focus} tabIndex={-1} aria-live="polite">
-            <div className="mono">
-              <i />
-              Step {start ? '1' : check ? '2' : '3'} of 3
+        {desk ? (
+          <Desk key={kind} kind={kind} item={item} />
+        ) : (
+          <>
+            <div className="workbench" data-stage={stage} key={kind}>
+              <div className="lab-paper" key={worked ? 'draft' : 'source'}>
+                <Paper item={item} result={worked} />
+              </div>
+              <div className="decision" ref={focus} tabIndex={-1} aria-live="polite">
+                <div className="mono">
+                  <i />
+                  Step {start ? '1' : check ? '2' : '3'} of 3
+                </div>
+                {check ? <TriangleAlert size={27} /> : !start ? <FileCheck2 size={27} /> : null}
+                <h2>
+                  {start
+                    ? item.title
+                    : check
+                      ? item.risk
+                      : worked
+                        ? 'Ready for review.'
+                        : 'On hold for a check.'}
+                </h2>
+                <p>{start ? item.start : check ? item.desc : worked ? item.complete : item.held}</p>
+                {worked && item.body && <p className="mobile-reply">{item.body}</p>}
+                <div className="lab-choices">
+                  {start ? (
+                    <button className="button orange" onClick={() => advance('check')}>
+                      {item.action} <ArrowRight size={17} />
+                    </button>
+                  ) : check ? (
+                    <>
+                      <button className="button orange" onClick={() => advance('draft')}>
+                        {item.ok}
+                        <Check size={18} />
+                      </button>
+                      <button className="textlink" onClick={() => advance('hold')}>
+                        {item.hold}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <a className="button black" href="#calculator">
+                        Estimate savings <ArrowDown size={17} />
+                      </a>
+                      <a className="textlink" href={'/demo?example=' + kind + '&mode=desk'}>
+                        Change the figures <ArrowRight size={16} />
+                      </a>
+                      <button className="textlink" onClick={() => advance('check')}>
+                        Change my decision
+                      </button>
+                    </>
+                  )}
+                </div>
+                {!start && (
+                  <button className="lab-reset" onClick={() => advance('source')}>
+                    <RotateCcw size={15} />
+                    Start again
+                  </button>
+                )}
+              </div>
             </div>
-            {check ? <TriangleAlert size={27} /> : !start ? <FileCheck2 size={27} /> : null}
-            <h2>
-              {start ? item.title : check ? item.risk : worked ? 'Ready for review.' : 'On hold for a check.'}
-            </h2>
-            <p>{start ? item.start : check ? item.desc : worked ? item.complete : item.held}</p>
-            {worked && item.body && <p className="mobile-reply">{item.body}</p>}
-            <div className="lab-choices">
-              {start ? (
-                <button className="button orange" onClick={() => advance('check')}>
-                  {item.action} <ArrowRight size={17} />
-                </button>
-              ) : check ? (
-                <>
-                  <button className="button orange" onClick={() => advance('draft')}>
-                    {item.ok}
-                    <Check size={18} />
-                  </button>
-                  <button className="textlink" onClick={() => advance('hold')}>
-                    {item.hold}
-                  </button>
-                </>
-              ) : (
-                <>
-                  <a className="button black" href="#calculator">
-                    Try your figures <ArrowDown size={17} />
-                  </a>
-                  <button className="textlink" onClick={() => advance('check')}>
-                    Change my decision
-                  </button>
-                </>
-              )}
-            </div>
-            {!start && (
-              <button className="lab-reset" onClick={() => advance('source')}>
-                <RotateCcw size={15} />
-                Start again
-              </button>
+            {!start && !check && (
+              <div className="bridge">
+                <strong>
+                  {worked ? 'Who would approve this in your office?' : 'Who should resolve a hold?'}
+                </strong>
+                <a className="textlink" href={enquiry(kind)}>
+                  Ask about this job <ArrowRight size={16} />
+                </a>
+              </div>
             )}
-          </div>
-        </div>
-        {!start && !check && (
-          <div className="bridge">
-            <strong>
-              {worked ? 'Who would approve this in your office?' : 'Who should resolve a hold?'}
-            </strong>
-            <a
-              className="textlink"
-              href={
-                '/contact?service=' +
-                encodeURIComponent(kind === 'job' ? 'Custom software' : 'Task automation')
-              }
-            >
-              Ask about this job <ArrowRight size={16} />
-            </a>
-          </div>
+          </>
         )}
         <p className="lab-note">
           In a real set-up, AI can help read an email or a photo of a docket. Simple rules check the figures.
           Your team decides what goes out.
         </p>
       </section>
-      <Calculator fee={settings.automationPrice} />
+      <Calculator
+        kind={kind}
+        desk={desk}
+        fee={kind === 'job' ? settings.softwarePrice : settings.automationPrice}
+      />
     </>
   )
 }

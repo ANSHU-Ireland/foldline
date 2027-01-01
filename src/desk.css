@@ -1,0 +1,262 @@
+.ds-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: #e8e8e3;
+  width: fit-content;
+  border-radius: 8px;
+  margin-top: 22px;
+}
+.ds-mode button,
+.ds-units button {
+  padding: 10px 16px;
+  font-weight: 550;
+  font-size: 15px;
+  min-height: 44px;
+  border-radius: 5px;
+}
+.ds-mode button[aria-pressed='true'],
+.ds-units button[aria-pressed='true'] {
+  color: white;
+  background: var(--ink);
+}
+.ds-mode + .lab-tabs {
+  margin-top: 12px;
+}
+.desk {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #d5d6cd;
+}
+.ds-input,
+.ds-board {
+  padding: clamp(25px, 3.8vw, 64px);
+}
+.ds-input {
+  background: white;
+}
+.ds-kicker,
+.ds-step,
+.ds-sheet dl div,
+.ds-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ds-kicker {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.ds-kicker button,
+.ds-check,
+.ds-units {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+}
+.site .ds-input h2 {
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  margin: 20px 0 12px;
+}
+.ds-input p,
+.ds-next p,
+.ds-sheet p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  color: #50524b;
+}
+.ds-step {
+  margin-top: 28px;
+  font-weight: 600;
+  gap: 5px;
+}
+.ds-step label {
+  margin-right: auto;
+}
+.ds-step button {
+  display: grid;
+  place-items: center;
+  border: 1px solid #cacac4;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex: none;
+}
+.ds-step button:disabled {
+  opacity: 0.35;
+}
+.ds-step output {
+  min-width: 32px;
+  text-align: center;
+  font-size: 21px;
+}
+.ds-input input {
+  accent-color: #ba3a08;
+  cursor: pointer;
+}
+.ds-input input[type='range'] {
+  width: 100%;
+  margin: 12px 0;
+  height: 32px;
+}
+.ds-check {
+  cursor: pointer;
+  border-top: 1px solid #deded7;
+  font-size: 16px;
+  min-height: 50px;
+}
+.ds-check input {
+  width: 20px;
+  height: 20px;
+}
+.ds-units {
+  gap: 0;
+  margin-bottom: 12px;
+}
+.ds-units button {
+  flex: 1;
+}
+.ds-board {
+  background:
+    radial-gradient(#c8c9bd 0.85px, transparent 1px) 0 0/14px 14px,
+    #eaeae4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 22px;
+}
+.ds-sheet {
+  background: white;
+  box-shadow:
+    0 12px 25px #31342a15,
+    0 1px 3px #31342a1a;
+  padding: clamp(22px, 2.4vw, 36px);
+  width: 100%;
+  max-width: 460px;
+  border-top: 5px solid var(--orange);
+  font-size: 15px;
+}
+.ds-sheet span {
+  text-align: right;
+  color: #9e3108;
+  font-weight: 600;
+}
+.ds-total {
+  font-size: clamp(38px, 4vw, 64px);
+  font-weight: 550;
+  letter-spacing: -0.06em;
+  margin: 16px 0 0;
+  line-height: 1.1;
+}
+.ds-sheet dl {
+  margin: 18px 0;
+  border-block: 1px dashed #bbbcb3;
+  padding: 10px 0;
+}
+.ds-sheet dl div {
+  padding: 4px 0;
+}
+.ds-sheet dd {
+  font-weight: 600;
+  margin: 0;
+}
+.ds-packs {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  margin-top: 20px;
+}
+.ds-packs i {
+  aspect-ratio: 1;
+  border: 1px dashed #989a90;
+}
+.ds-packs .received {
+  background: linear-gradient(90deg, #ff621d 42%, #ffb085 42% 58%, #ff621d 58%);
+  border: none;
+  box-shadow: inset 0 -4px #cf4112;
+}
+.ds-next {
+  grid-column: 1/-1;
+  background: var(--ink);
+  color: white;
+  padding: 32px clamp(25px, 3.8vw, 64px);
+  gap: 28px;
+}
+.ds-next strong {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.site .ds-next p {
+  max-width: 55ch;
+  color: #ddded6;
+  margin-top: 8px;
+}
+.ds-next > div:last-child {
+  display: grid;
+  justify-items: center;
+  gap: 15px;
+  flex: none;
+}
+.site .ds-next .textlink {
+  color: white;
+}
+@media (max-width: 850px) {
+  .desk {
+    grid-template-columns: 100%;
+  }
+  .ds-next {
+    display: grid;
+  }
+  .ds-input,
+  .ds-board,
+  .ds-next {
+    padding: 20px;
+  }
+  .ds-input h2 {
+    margin-top: 6px;
+  }
+  .ds-step {
+    margin-top: 16px;
+  }
+  .ds-mode button,
+  .ds-units button {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .ds-sheet {
+    padding: 18px;
+  }
+  .ds-kicker {
+    font-size: 11px;
+  }
+  .ds-board .textlink {
+    font-size: 14px;
+  }
+}
+.site .ds-summary {
+  display: none;
+}
+@media (max-width: 850px) {
+  .site .ds-summary {
+    display: block;
+    position: sticky;
+    top: 71px;
+    z-index: 1;
+    background: var(--ink);
+    color: white;
+    padding: 13px 15px;
+    font-weight: 600;
+    margin: -20px -20px 10px;
+  }
+  .ds-board {
+    scroll-margin-top: 85px;
+  }
+}

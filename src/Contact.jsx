@@ -1,3 +1,4 @@
+import { desks } from './deskRules.js'
 import React, { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
@@ -225,6 +226,8 @@ export default function Contact({ booking: initial, settings, search }) {
   const pending = useRef(false)
   const sheet = useRef(null)
   const stepped = useRef(false)
+  const key = new URLSearchParams(search).get('demo')
+  const demo = Object.hasOwn(desks, key) ? desks[key] : null
   const [form, setForm] = useState(() => {
     const service = new URLSearchParams(search).get('service')
     const oldTopics = {
@@ -233,11 +236,13 @@ export default function Contact({ booking: initial, settings, search }) {
       'Connecting your tools': 'Systems integration',
     }
     const topic = Object.hasOwn(oldTopics, service) ? oldTopics[service] : service
-    return { ...blank, service: topics.includes(topic) ? topic : '' }
+    return { ...blank, message: demo?.message || '', service: topics.includes(topic) ? topic : '' }
   })
   const choosing = booking && !slot
   const alternative =
-    (booking ? '/contact' : '/book') + (form.service ? '?service=' + encodeURIComponent(form.service) : '')
+    (booking ? '/contact' : '/book') +
+    (form.service ? '?service=' + encodeURIComponent(form.service) : '') +
+    (demo && form.service === demo.service && form.message === demo.message ? '&demo=' + key : '')
   useEffect(() => {
     if (!choosing || result) return
     let disposed = false
@@ -518,7 +523,10 @@ export default function Contact({ booking: initial, settings, search }) {
                 />
                 {hint('message')}
               </label>
-              <p className="fine">Leave out names of customers and confidential details.</p>
+              <p className="fine">
+                {demo && 'Edit the suggested question to suit your business. '}Leave out names of customers
+                and confidential details.
+              </p>
               <details open={extra} onToggle={(e) => reveal(e.currentTarget.open)}>
                 <summary>
                   {form.service
