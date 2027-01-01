@@ -172,6 +172,9 @@ function linkedData({ path, origin, title, description, item, settings, current 
       description,
       provider: publisher,
       areaServed: ireland,
+      ...(item && item.slug !== 'ai-implementation' && {
+        offers: offer(tiers[item.tier].name, settings[tiers[item.tier].key], 'from'),
+      }),
       ...(path === '/managed' && {
         offers: Object.entries(rates).map(([name, amount]) => offer(name, amount, 'month')),
       }),

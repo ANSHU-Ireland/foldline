@@ -111,6 +111,17 @@ export function Blog({ posts }) {
       <p className="blog-intro">
         New research, useful experiments and the questions we’d ask before an Irish business pays for AI.
       </p>
+      <div className="reading decide-options" role="group" aria-label="Find a topic">
+        {['All', 'Docket', 'Inbox', 'Time'].map((t) => (
+          <button
+            key={t}
+            aria-pressed={query === (t === 'All' ? '' : t)}
+            onClick={() => filter(t === 'All' ? '' : t)}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
       <div role="status" className="story-count">
         {term &&
           [featured, ...rest].filter(Boolean).length +
@@ -198,7 +209,16 @@ export function Post({ post, posts }) {
           <aside>
             <div className="label mono">What to try</div>
             <p>{post.takeaway}</p>
-            <a href={post.slug === 'time-saved-by-ai' ? '/demo#calculator' : '/demo'} className="textlink">
+            <a
+              href={
+                post.slug === 'time-saved-by-ai'
+                  ? '/demo#calculator'
+                  : post.slug === 'ai-inbox-permissions'
+                    ? '/demo?example=order'
+                    : '/demo'
+              }
+              className="textlink"
+            >
               {post.slug === 'time-saved-by-ai' ? 'Try the calculator' : 'Try a sample job'}{' '}
               <ArrowRight size={16} />
             </a>

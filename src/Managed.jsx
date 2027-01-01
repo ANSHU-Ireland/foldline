@@ -178,6 +178,10 @@ export function Managed() {
             A new order form can leave orders stuck in an inbox. We monitor the software you rely on, fix
             problems and show your team what still needs a decision.
           </p>
+          <p className="term-note">
+            From {euro(rates.Core)} a month for 12 months ({euro(12 * rates.Core)} ex VAT). Set-up and usage
+            cost extra. <a href="/#pricing">For a one-off job, see project fees.</a>
+          </p>
           <div className="detail-actions">
             <a className="button orange" href="#managed-plans">
               Compare plans <ArrowDown size={17} />

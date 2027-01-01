@@ -245,7 +245,7 @@ test('development previews and HTTPS staging are excluded from indexing', async 
 
 test('the physical examples, article covers and share card are local WebP assets', async (t) => {
   const { get } = await site(t)
-  for (const name of ['scanner', 'clipboard', 'inbox', 'emblem', 'foldline-share']) {
+  for (const name of ['scanner', 'clipboard', 'inbox', 'emblem', 'dispatch', 'foldline-share']) {
     const res = await get('/art/' + name + '.webp')
     assert.equal(res.status, 200)
     assert.equal(res.headers.get('content-type'), 'image/webp')
@@ -258,6 +258,8 @@ test('the physical examples, article covers and share card are local WebP assets
 
 test('experience belongs to proposed engineers, never the structured company profile, and can be removed', async (t) => {
   const { text, edit } = await site(t)
+  assert.doesNotMatch(await text('/'), /data-employer=/)
+  await edit({'network-0':'Meta','network-1':'Google','network-2':'Microsoft','network-3':'J.P. Morgan'})
   const home = await text('/')
   assert.match(home, /Engineers in our network/)
   assert.match(home, /href="\/about#team"/)

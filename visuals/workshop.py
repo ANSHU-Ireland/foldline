@@ -298,6 +298,26 @@ def emblem():
     for j,(m,z,d) in enumerate([(soot,-1,.44),(al,-.35,.41),(paper,.07,.155),(orange,.592,.687)]):
         mark((.024*j-.07,0,z),4.61,m,None,d,.054 if j!=2 else .025)
     studio((4,-6,9),1.09,-14)
+def dispatch():
+    rounded('Pallet base',(0,0,0),(6,5,.3),soot,.25,.07)
+    rounded('Inventory tray',(0,0,.2),(5.94,4.94,.20),paper,.23,.055)
+    for i in range(12):
+        x=(i%4-1.5)*1.38
+        y=(1-i//4)*1.35+.25
+        if i>=10:
+            rounded('Unfilled position',(x,y,.318),(1.29,1.26,.032),orange,.08,.008)
+            rounded('Open',(x,y,.34),(1.18,1.15,.026),paper,.06,.008)
+            lettering('?',(x,y,.36),.37,deep)
+            continue
+        rounded('Pack '+str(i+1),(x,y,.82),(1.27,1.24,1.01),orange,.065,.038)
+        box('Paper seal',(x,y,1.334),(1.22,.215,.014),white,.005)
+        box('Front seal',(x,y-.621,1.12),(.25,.02,.4),white,.003)
+        mark((x-.365,y+.35,1.34),.245,white)
+        lettering(str(i+1).zfill(2),(x+.34,y-.34,1.34),.28,ink,None,3)
+    lettering('CORK   /   10 OF 12',(-1.22,-2.14,.31),2.71,ink,None,3)
+    code(1.86,-2.14,.315,1.45,.31,ink)
+    studio((4,-9,13),1.04,-6)
+
 for name in args[2:]:
     setup()
     globals()[name]()

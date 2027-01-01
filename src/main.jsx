@@ -4,6 +4,7 @@ import { PublicSite } from './Site'
 import '@fontsource/ibm-plex-mono/latin-400.css'
 import './styles.css'
 import './features.css'
+import './studio.css'
 
 const root = document.getElementById('root')
 const path = location.pathname.replace(/\/+$/, '') || '/'

@@ -334,7 +334,7 @@ class Audit:
                       prefill == label == parse_qs(urlparse(href).query).get('service', [None])[0], prefill)
         for path in [*SERVICES, *INDUSTRIES]:
             self.open(path)
-            title = text(p.locator('main h1')).rstrip('.')
+            title = p.locator('.scene-copy .label').text_content().strip()
             href = p.locator('main a[href^="/book?"]').first.get_attribute('href')
             topic = parse_qs(urlparse(href).query).get('service', [None])[0]
             self.case('Conversion', 'Request a call from ' + path,
@@ -547,7 +547,7 @@ class Audit:
     def demos(self):
         p = self.page
         self.open('/')
-        p.locator('.pitch a[href="/demo"]').click()
+        p.locator('.pitch a[href="/demo?example=delivery"]').click()
         disclaimer = text(p.locator('.lab')).lower()
         self.case('Demo', 'Try an example without handing over business information',
                   'From homepage to demo in one click, with fictional records clearly identified',
@@ -615,9 +615,9 @@ class Audit:
         def numbers():
             return [text(dd) for dd in p.locator('.estimate-data dd').all()]
         self.case('Commercial assumptions', 'Check the base case independently',
-                  '60 × 4 × 46 ÷ 60 = 184 hours, €5,520 gross, €720 annual fee, €4,800 net and 4.9 months',
+                  '60 × 4 × 46 ÷ 60 = 184 hours, €5,520 gross, €720 annual fee, €4,800 net, €2,850 after setup and 4.9 months',
                   text(p.locator('.estimate-data strong')) == '184 hours'
-                  and numbers() == ['€5,520','€720','€4,800','4.9 months'], str(numbers()))
+                  and numbers() == ['€5,520','€720','€4,800','€2,850','4.9 months'], str(numbers()))
         p.locator('#calculator summary').click()
         workings = text(p.locator('#calculator details')).lower()
         self.case('Commercial assumptions', 'Inspect the calculation before relying on it',
@@ -640,9 +640,9 @@ class Audit:
         for i, value in enumerate(('30', '2.5', '20', '48', '10')):
             inputs[i].fill(value)
         self.case('Commercial assumptions', 'Enter a second, lower-volume business case',
-                  '60 hours × €20 less €120 costs = €1,080 and 21.7 months',
+                  '60 hours × €20 less €120 costs = €1,080, −€870 after setup and 21.7 months',
                   text(p.locator('.estimate-data strong')) == '60 hours' and
-                  numbers() == ['€1,200','€120','€1,080','21.7 months'], str(numbers()))
+                  numbers() == ['€1,200','€120','€1,080','-€870','21.7 months'], str(numbers()))
         self.case('Privacy', 'Use private cost figures without submitting them',
                   'No API request, storage or address-bar parameters',
                   not calls and not urlparse(p.url).query and not p.evaluate('localStorage.length+sessionStorage.length'),

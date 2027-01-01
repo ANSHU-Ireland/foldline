@@ -415,8 +415,9 @@ export default function Contact({ booking: initial, settings, search }) {
         {booking ? (
           <>
             <p>
-              We’ll ring you at a time that suits. Tell us where work gets held up and we’ll suggest a
-              practical next step. There’s no obligation to buy.
+              We’ll ring you at the time you choose. Describe one job, the tools you use and where it gets
+              stuck. We’ll check whether a setting in your existing software could fix it. There’s no
+              obligation to buy.
             </p>
             <div className="call-type">
               <Clock size={17} />
@@ -426,7 +427,8 @@ export default function Contact({ booking: initial, settings, search }) {
         ) : (
           <p>
             Tell us what’s taking up time in your business. You’ll get a private link to read our reply and
-            ask more questions.
+            ask more questions. Save that link when it appears. Leave customer names and private documents out
+            of your message.
           </p>
         )}
         <a className="textlink" href={alternative}>

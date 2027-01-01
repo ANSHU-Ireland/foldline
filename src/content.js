@@ -148,7 +148,7 @@ export const tiers = [
 export const processSteps = [
   [
     'Walk us through the work.',
-    'Bring a real example to a free 30-minute call. We’ll trace where time goes, what gets entered twice and which decisions need a person.',
+    'Describe a typical job without customer details to a free 30-minute call. We’ll trace where time goes, what gets entered twice and which decisions need a person.',
   ],
   [
     'Agree a scope and a price.',
@@ -191,12 +191,12 @@ export const questions = [
 ]
 
 // Company names describe the experience of people offering to contribute to projects.
-export const networkFields = ['Meta', 'Google', 'Microsoft', 'J.P. Morgan'].map((name, i) => [
+export const networkFields = Array.from({ length: 4 }, (_, i) => [
   'network-' + i,
   'Workplace ' + (i + 1),
   50,
   null,
-  name,
+  '',
 ])
 export const optionalCopy = (key) => key.startsWith('network-')
 

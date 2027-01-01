@@ -1,0 +1,366 @@
+.micro {
+  font-size: 14px;
+  color: #55564c;
+  margin-top: 18px;
+}
+.micro a,
+.term-note a,
+.scene-cost {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.terms-line {
+  border-block: 1px solid var(--rule);
+  background: #eeeee9;
+}
+.terms-line .wrap,
+.bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding-block: 26px;
+  flex-wrap: wrap;
+}
+.terms-line a {
+  color: var(--muted);
+  font-size: 15px;
+}
+.terms-line b {
+  color: var(--ink);
+  font-weight: 550;
+  margin-left: 10px;
+}
+.terms-line a:hover b {
+  text-decoration: underline;
+}
+.site .term-note {
+  font-size: 16px;
+  margin-top: 22px;
+  max-width: 37ch;
+}
+.study {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  padding-block: clamp(54px, 7vw, 125px);
+  align-items: center;
+}
+.site .study h1 {
+  font-size: clamp(44px, 5vw, 81px);
+  line-height: 1.04;
+  text-wrap: pretty;
+}
+.scene-cost {
+  display: block;
+  width: fit-content;
+  margin: 30px 0 16px;
+  font-size: 16px;
+}
+.scene-copy,
+.sample {
+  min-width: 0;
+}
+.scene-copy .textlink {
+  margin-top: 14px;
+}
+.sample,
+.fit {
+  background: #eeeee8;
+  padding: clamp(24px, 3vw, 48px);
+  border-radius: 8px;
+}
+.sample-top {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-bottom: 1px solid #86877f;
+  padding-bottom: 18px;
+}
+.site .sample h2,
+.site .fit h3 {
+  font-size: clamp(23px, 2.1vw, 38px);
+  letter-spacing: -0.04em;
+  margin: 28px 0 19px;
+}
+.sample strong {
+  display: block;
+  font-weight: 580;
+  font-size: clamp(26px, 2.6vw, 45px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  margin: 29px 0 12px;
+}
+.sample p,
+.fit p {
+  max-width: 62ch;
+}
+.sample small {
+  display: block;
+  margin-top: 19px;
+}
+.decide-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.decide-options button {
+  line-height: 1.28;
+  border: 1px solid #999a91;
+  border-radius: 26px;
+  padding: 11px 15px;
+  font-size: 15px;
+  min-height: 44px;
+  background: white;
+  color: #1c1c19;
+}
+.decide-options button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.decide-options button:hover {
+  box-shadow: 0 0 0 2px var(--orange);
+}
+.study .sample img {
+  width: 63%;
+  height: auto;
+  margin: 8px auto -16px;
+  display: block;
+}
+.study.logistics {
+  padding-block: 42px;
+}
+.logistics .sample {
+  background: transparent;
+  padding-block: 0;
+}
+.logistics .sample strong {
+  font-size: 30px;
+}
+.custom-software .sample,
+.systems-integration .sample {
+  background: #1c1d19;
+  color: white;
+}
+.custom-software .sample p,
+.systems-integration .sample p {
+  color: #dcdcd3;
+}
+.custom-software .decide-options,
+.systems-integration .decide-options {
+  gap: 0;
+}
+.custom-software button,
+.systems-integration button {
+  border-radius: 0;
+  flex: 1;
+}
+.custom-software button[aria-pressed='true'],
+.systems-integration button[aria-pressed='true'] {
+  background: #ff632d;
+  border-color: #ff632d;
+  color: #181915;
+}
+.systems-integration .sample strong:before {
+  content: '→ ';
+  color: #ff6721;
+}
+.field-services .sample {
+  background: white;
+  transform: rotate(-1deg);
+  box-shadow: 0 16px 42px #362c1514;
+  border-top: 6px solid var(--orange);
+}
+.field-services dl {
+  font-family: 'IBM Plex Mono', monospace;
+}
+.field-services dl div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed #bbb;
+  padding: 8px 0;
+}
+.professional-services .sample {
+  border-radius: 0;
+  background: #f2eddb;
+  box-shadow:
+    8px 8px white,
+    10px 10px #dfded3;
+  position: relative;
+}
+.filetab {
+  position: absolute;
+  background: var(--orange);
+  top: -31px;
+  left: 0;
+  padding: 9px 18px;
+  border-radius: 6px 6px 0 0;
+}
+.study.ai-implementation .sample {
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+.ai-implementation .sample > div[aria-live] {
+  padding: 4px 24px 24px;
+  background: #eef2e9;
+  border-left: 4px solid #497559;
+  margin-top: 24px;
+}
+.study + .section {
+  border-top: 1px solid var(--rule);
+}
+.fit {
+  margin-top: 28px;
+  padding-block: 26px;
+}
+.site .fit h3 {
+  margin-top: 0;
+  font-size: 23px;
+}
+.fit p {
+  margin-top: 18px;
+  max-width: 80ch;
+}
+.reading {
+  margin-block: 24px;
+}
+.bridge {
+  border-bottom: 1px solid var(--rule);
+  margin-top: 6px;
+}
+.bridge strong {
+  font-weight: 550;
+  font-size: 21px;
+}
+@media (min-width: 901px) {
+  .study.workflow-automation,
+  .study.systems-integration {
+    display: block;
+  }
+  .workflow-automation .scene-copy,
+  .systems-integration .scene-copy {
+    max-width: 950px;
+  }
+  .workflow-automation .lead,
+  .systems-integration .lead {
+    max-width: 51ch;
+  }
+  .workflow-automation .sample,
+  .systems-integration .sample {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5%;
+    margin-top: 45px;
+  }
+  .workflow-automation .sample-top,
+  .systems-integration .sample-top {
+    grid-column: span 2;
+  }
+  .workflow-automation .sample > div[aria-live],
+  .systems-integration .sample > div[aria-live] {
+    grid-column: 2;
+    grid-row: 2/5;
+  }
+  .study.field-services .sample,
+  .study.ai-implementation .sample {
+    grid-area: 1/1;
+  }
+  .professional-services .decide-options {
+    display: grid;
+  }
+  .professional-services .decide-options button {
+    text-align: left;
+    border-radius: 3px;
+  }
+}
+@media (max-width: 900px) {
+  .study {
+    grid-template-columns: 100%;
+    gap: 38px;
+  }
+  .study.professional-services {
+    gap: 70px;
+  }
+  .study.logistics .sample {
+    padding: 0;
+  }
+  .terms-line .wrap {
+    gap: 14px;
+  }
+  .terms-line a {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 14px;
+  }
+  .site .study h1 {
+    font-size: clamp(38px, 9vw, 66px);
+  }
+  .sample,
+  .fit {
+    padding: 20px;
+  }
+  .decide-options button {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  .sample-top {
+    font-size: 11px;
+  }
+  .sample strong {
+    overflow-wrap: anywhere;
+  }
+  .site .study .textlink,
+  .bridge a {
+    white-space: normal;
+  }
+}
+.story-steps img {
+  display: block;
+  width: min(78%, 360px);
+  height: auto;
+  margin: 22px auto 0;
+}
+.story-steps .example p span {
+  min-width: 76px;
+  color: #953510;
+}
+.steps-ai-implementation .example p {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 901px) {
+  .steps-workflow-automation .section-grid,
+  .steps-logistics .section-grid,
+  .steps-systems-integration .section-grid {
+    display: block;
+  }
+  :is(.steps-workflow-automation, .steps-logistics, .steps-systems-integration) .example {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 4%;
+    margin-top: 42px;
+  }
+  :is(.steps-workflow-automation, .steps-logistics, .steps-systems-integration) .example p:nth-child(-n + 3) {
+    display: block;
+    border-top: 2px solid;
+    padding-top: 22px;
+  }
+  :is(.steps-workflow-automation, .steps-logistics, .steps-systems-integration) .example p span {
+    display: block;
+    margin-bottom: 12px;
+  }
+  :is(.steps-workflow-automation, .steps-logistics, .steps-systems-integration) .example h3 {
+    margin: 0;
+  }
+  :is(.steps-workflow-automation, .steps-logistics, .steps-systems-integration) .example .textlink {
+    align-self: start;
+    white-space: normal;
+  }
+  .steps-field-services .section-grid > div:first-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

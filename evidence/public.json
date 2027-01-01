@@ -1,0 +1,1604 @@
+{
+  "generatedAt": "2027-01-01T14:13:00.082951+00:00",
+  "browser": "Chromium 156.0.8078.79",
+  "scope": "Automated customer journeys using a temporary local database, synthetic records, a Los Angeles browser clock and reduced motion. Viewport widths in pixels: 320, 390, 768, 1024, 1440. External sites, mail delivery, real customers, assistive technology and physical printing are outside this run.",
+  "summary": {
+    "total": 199,
+    "passed": 199,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "id": "WEB-001",
+      "area": "Editorial",
+      "task": "Find a choice of AI articles",
+      "expected": "Multiple accessible articles from the blog",
+      "observed": "5 article links",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-002",
+      "area": "Discovery",
+      "task": "Open / without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · AI consulting and workflow automation in Ireland — Foldline · description 148 characters · H1 Less retyping.  More time for  your team.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-003",
+      "area": "Structure",
+      "task": "Navigate / using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-004",
+      "area": "Responsive layout",
+      "task": "Read / from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-005",
+      "area": "Discovery",
+      "task": "Open /book without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Book a free consultation — Foldline · description 68 characters · H1 Book a call.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-006",
+      "area": "Structure",
+      "task": "Navigate /book using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-007",
+      "area": "Responsive layout",
+      "task": "Read /book from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-008",
+      "area": "Discovery",
+      "task": "Open /contact without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Contact our Irish consultancy — Foldline · description 102 characters · H1 Send a message.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-009",
+      "area": "Structure",
+      "task": "Navigate /contact using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-010",
+      "area": "Responsive layout",
+      "task": "Read /contact from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-011",
+      "area": "Discovery",
+      "task": "Open /about without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Our approach to AI and software in Ireland — Foldline · description 117 characters · H1 Who you’ll work with.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-012",
+      "area": "Structure",
+      "task": "Navigate /about using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-013",
+      "area": "Responsive layout",
+      "task": "Read /about from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-014",
+      "area": "Discovery",
+      "task": "Open /privacy without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Privacy notice — Foldline · description 97 characters · H1 Privacy notice.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-015",
+      "area": "Structure",
+      "task": "Navigate /privacy using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-016",
+      "area": "Responsive layout",
+      "task": "Read /privacy from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-017",
+      "area": "Discovery",
+      "task": "Open /demo without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Workflow automation demo and savings calculator — Foldline · description 125 characters · H1 Try a day in the office.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-018",
+      "area": "Structure",
+      "task": "Navigate /demo using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-019",
+      "area": "Responsive layout",
+      "task": "Read /demo from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-020",
+      "area": "Discovery",
+      "task": "Open /blog without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · AI in practice for Irish businesses — Foldline · description 137 characters · H1 AI in practice.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-021",
+      "area": "Structure",
+      "task": "Navigate /blog using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-022",
+      "area": "Responsive layout",
+      "task": "Read /blog from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-023",
+      "area": "Discovery",
+      "task": "Open /services/workflow-automation without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Workflow automation for Irish businesses — Foldline · description 136 characters · H1 Count the work before you automate it.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-024",
+      "area": "Structure",
+      "task": "Navigate /services/workflow-automation using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-025",
+      "area": "Responsive layout",
+      "task": "Read /services/workflow-automation from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-026",
+      "area": "Discovery",
+      "task": "Open /services/custom-software without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Custom software development in Ireland — Foldline · description 128 characters · H1 One job, three different views.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-027",
+      "area": "Structure",
+      "task": "Navigate /services/custom-software using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-028",
+      "area": "Responsive layout",
+      "task": "Read /services/custom-software from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-029",
+      "area": "Discovery",
+      "task": "Open /services/ai-implementation without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · AI implementation for Irish businesses — Foldline · description 133 characters · H1 Give AI a limit before you give it access.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-030",
+      "area": "Structure",
+      "task": "Navigate /services/ai-implementation using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-031",
+      "area": "Responsive layout",
+      "task": "Read /services/ai-implementation from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-032",
+      "area": "Discovery",
+      "task": "Open /services/systems-integration without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Business software integration in Ireland — Foldline · description 106 characters · H1 Send the same order twice. Bill it once.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-033",
+      "area": "Structure",
+      "task": "Navigate /services/systems-integration using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-034",
+      "area": "Responsive layout",
+      "task": "Read /services/systems-integration from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-035",
+      "area": "Discovery",
+      "task": "Open /industries/logistics without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Delivery docket automation for Irish distributors — Foldline · description 100 characters · H1 Two packs short in Cork.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-036",
+      "area": "Structure",
+      "task": "Navigate /industries/logistics using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-037",
+      "area": "Responsive layout",
+      "task": "Read /industries/logistics from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-038",
+      "area": "Discovery",
+      "task": "Open /industries/field-services without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Field service software for Irish teams — Foldline · description 107 characters · H1 One visit. One call-out charge.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-039",
+      "area": "Structure",
+      "task": "Navigate /industries/field-services using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-040",
+      "area": "Responsive layout",
+      "task": "Read /industries/field-services from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-041",
+      "area": "Discovery",
+      "task": "Open /industries/professional-services without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Client onboarding for Irish professional services — Foldline · description 98 characters · H1 A similar name on a new client file.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-042",
+      "area": "Structure",
+      "task": "Navigate /industries/professional-services using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-043",
+      "area": "Responsive layout",
+      "task": "Read /industries/professional-services from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-044",
+      "area": "Discovery",
+      "task": "Open /blog/ai-delivery-dockets without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · The order says 12. The docket says 10. Could AI catch it? — Foldline · description 133 characters · H1 The order says 12. The docket says 10. Could AI catch it?",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-045",
+      "area": "Structure",
+      "task": "Navigate /blog/ai-delivery-dockets using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-046",
+      "area": "Responsive layout",
+      "task": "Read /blog/ai-delivery-dockets from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-047",
+      "area": "Discovery",
+      "task": "Open /blog/ai-inbox-permissions without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Before you let an AI assistant into the office inbox — Foldline · description 151 characters · H1 Before you let an AI assistant into the office inbox",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-048",
+      "area": "Structure",
+      "task": "Navigate /blog/ai-inbox-permissions using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-049",
+      "area": "Responsive layout",
+      "task": "Read /blog/ai-inbox-permissions from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-050",
+      "area": "Discovery",
+      "task": "Open /blog/irish-business-ai without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · How many small Irish firms are actually using AI? — Foldline · description 142 characters · H1 How many small Irish firms are actually using AI?",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-051",
+      "area": "Structure",
+      "task": "Navigate /blog/irish-business-ai using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-052",
+      "area": "Responsive layout",
+      "task": "Read /blog/irish-business-ai from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-053",
+      "area": "Discovery",
+      "task": "Open /blog/test-an-ai-agent without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · Can you trust an AI assistant to book a job? — Foldline · description 139 characters · H1 Can you trust an AI assistant to book a job?",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-054",
+      "area": "Structure",
+      "task": "Navigate /blog/test-an-ai-agent using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-055",
+      "area": "Responsive layout",
+      "task": "Read /blog/test-an-ai-agent from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-056",
+      "area": "Discovery",
+      "task": "Open /blog/time-saved-by-ai without waiting for JavaScript",
+      "expected": "HTTP 200, Irish English, a page title, summary and main heading in HTML",
+      "observed": "200 · en-IE · What is an hour saved on admin actually worth? — Foldline · description 151 characters · H1 What is an hour saved on admin actually worth?",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-057",
+      "area": "Structure",
+      "task": "Navigate /blog/time-saved-by-ai using landmarks and headings",
+      "expected": "Main, navigation and footer present, one H1, no skipped heading levels or visibly nameless controls",
+      "observed": "Structure and label checks passed",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-058",
+      "area": "Responsive layout",
+      "task": "Read /blog/time-saved-by-ai from narrow phone to desktop",
+      "expected": "No horizontal page overflow at tested widths",
+      "observed": "Extra pixels by width · 320→0, 390→0, 768→0, 1024→0, 1440→0",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-059",
+      "area": "Navigation",
+      "task": "Follow the internal link graph",
+      "expected": "Internal destinations and page anchors resolve",
+      "observed": "46 unique destinations · missing []",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-060",
+      "area": "Privacy",
+      "task": "Browse public pages without third-party scripts",
+      "expected": "Browser assets and scripts load locally",
+      "observed": "Observed external hosts []",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-061",
+      "area": "Privacy",
+      "task": "Read before signing in",
+      "expected": "No cookies or browser storage on a fresh public visit",
+      "observed": "0 cookies, 0 stored entries",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-062",
+      "area": "Keyboard",
+      "task": "Bypass the site navigation using Tab and Enter",
+      "expected": "First focus moves to a skip link and activation focuses the main content",
+      "observed": "#main → MAIN",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-063",
+      "area": "Keyboard",
+      "task": "Explore Services without a mouse",
+      "expected": "Enter opens the menu and Tab reaches its first destination",
+      "observed": "Focused /services/workflow-automation",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-064",
+      "area": "Keyboard",
+      "task": "Dismiss Services without losing your place",
+      "expected": "Escape closes the menu and returns focus to the trigger",
+      "observed": "Focus on Services",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-065",
+      "area": "Keyboard",
+      "task": "Explore Industries without a mouse",
+      "expected": "Enter opens the menu and Tab reaches its first destination",
+      "observed": "Focused /industries/logistics",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-066",
+      "area": "Keyboard",
+      "task": "Dismiss Industries without losing your place",
+      "expected": "Escape closes the menu and returns focus to the trigger",
+      "observed": "Focus on Industries",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-067",
+      "area": "Keyboard",
+      "task": "Navigate the phone menu with a keyboard",
+      "expected": "Menu stays open and focus is within its navigation after Tab",
+      "observed": "Focus on Industries",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-068",
+      "area": "Keyboard",
+      "task": "Dismiss the phone menu",
+      "expected": "Navigation closes and focus returns to menu control",
+      "observed": "Menu open False · trigger focused True",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-069",
+      "area": "Navigation",
+      "task": "Jump straight to costs from the phone menu",
+      "expected": "Menu collapses and the price section clears the fixed header",
+      "observed": "Address pricing · heading top 180px",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-070",
+      "area": "Recovery",
+      "task": "Recover from a mistyped link",
+      "expected": "Missing page sends real HTTP 404 and offers a working route home",
+      "observed": "404 → /",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-071",
+      "area": "Discovery",
+      "task": "Start the corresponding delivery demo from the gallery",
+      "expected": "Link selects the pictured job",
+      "observed": "/demo?example=delivery",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-072",
+      "area": "Discovery",
+      "task": "Start the corresponding job demo from the gallery",
+      "expected": "Link selects the pictured job",
+      "observed": "/demo?example=job",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-073",
+      "area": "Discovery",
+      "task": "Start the corresponding order demo from the gallery",
+      "expected": "Link selects the pictured job",
+      "observed": "/demo?example=order",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-074",
+      "area": "Discovery",
+      "task": "Explore the visual examples",
+      "expected": "Three distinct images load and wrap to the start",
+      "observed": "['/art/clipboard.webp', '/art/inbox.webp', '/art/scanner.webp']",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-075",
+      "area": "Discovery",
+      "task": "Go back from the first visual",
+      "expected": "Previous wraps to the last image",
+      "observed": "/art/inbox.webp",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-076",
+      "area": "Service choice",
+      "task": "Inspect 01 Workflow automation",
+      "expected": "Only this explanation opens and the example matches the choice",
+      "observed": "/services/workflow-automation",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-077",
+      "area": "Service choice",
+      "task": "Inspect 02 Custom software",
+      "expected": "Only this explanation opens and the example matches the choice",
+      "observed": "/services/custom-software",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-078",
+      "area": "Service choice",
+      "task": "Inspect 03 AI implementation",
+      "expected": "Only this explanation opens and the example matches the choice",
+      "observed": "/services/ai-implementation",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-079",
+      "area": "Service choice",
+      "task": "Inspect 04 Systems integration",
+      "expected": "Only this explanation opens and the example matches the choice",
+      "observed": "/services/systems-integration",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-080",
+      "area": "Industry choice",
+      "task": "Explore Logistics & distribution",
+      "expected": "Example and active state follow the chosen sector",
+      "observed": "/industries/logistics",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-081",
+      "area": "Industry choice",
+      "task": "Explore Field services",
+      "expected": "Example and active state follow the chosen sector",
+      "observed": "/industries/field-services",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-082",
+      "area": "Industry choice",
+      "task": "Explore Professional services",
+      "expected": "Example and active state follow the chosen sector",
+      "observed": "/industries/professional-services",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-083",
+      "area": "Trust",
+      "task": "Check the FAQ covers common buying questions",
+      "expected": "At least pricing, ownership, timing and data are addressed",
+      "observed": "6 topics",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-084",
+      "area": "Trust",
+      "task": "What happens on the free call?",
+      "expected": "Keyboard can reveal and close a substantive answer",
+      "observed": "Answer 218 characters · collapsed True",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-085",
+      "area": "Trust",
+      "task": "Do we need to replace our existing software?",
+      "expected": "Keyboard can reveal and close a substantive answer",
+      "observed": "Answer 195 characters · collapsed True",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-086",
+      "area": "Trust",
+      "task": "How long will a project take?",
+      "expected": "Keyboard can reveal and close a substantive answer",
+      "observed": "Answer 187 characters · collapsed True",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-087",
+      "area": "Trust",
+      "task": "Will we own the software?",
+      "expected": "Keyboard can reveal and close a substantive answer",
+      "observed": "Answer 205 characters · collapsed True",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-088",
+      "area": "Trust",
+      "task": "What about security and personal data?",
+      "expected": "Keyboard can reveal and close a substantive answer",
+      "observed": "Answer 231 characters · collapsed True",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-089",
+      "area": "Trust",
+      "task": "Are there ongoing costs?",
+      "expected": "Keyboard can reveal and close a substantive answer",
+      "observed": "Answer 186 characters · collapsed True",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-090",
+      "area": "Price clarity",
+      "task": "Check VAT and recurring charges",
+      "expected": "Tax and third-party charges visible before contact",
+      "observed": " systems. Discuss a build One-off fees in euro, excluding VAT where applicable. Hosting, licences and third-party usage are separate. We agree a fixed quote before work begins. Need ongoing help? Compare monthly services",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-091",
+      "area": "Price clarity",
+      "task": "Check the advertised cost for Workflow review",
+      "expected": "Published fee matches team settings and variable fees say “from”",
+      "observed": "€490 ex VAT",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-092",
+      "area": "Price clarity",
+      "task": "Check the advertised cost for Task automation",
+      "expected": "Published fee matches team settings and variable fees say “from”",
+      "observed": "From €1,950 ex VAT",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-093",
+      "area": "Price clarity",
+      "task": "Check the advertised cost for Custom software",
+      "expected": "Published fee matches team settings and variable fees say “from”",
+      "observed": "From €5,900 ex VAT",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-094",
+      "area": "Conversion",
+      "task": "Continue from Workflow review",
+      "expected": "Correct topic carried across to the booking",
+      "observed": "Workflow review",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-095",
+      "area": "Conversion",
+      "task": "Continue from Task automation",
+      "expected": "Correct topic carried across to the booking",
+      "observed": "Task automation",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-096",
+      "area": "Conversion",
+      "task": "Continue from Custom software",
+      "expected": "Correct topic carried across to the booking",
+      "observed": "Custom software",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-097",
+      "area": "Conversion",
+      "task": "Request a call from /services/workflow-automation",
+      "expected": "The topic matches the page the visitor was reading",
+      "observed": "Workflow automation → Workflow automation",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-098",
+      "area": "Conversion",
+      "task": "Request a call from /services/custom-software",
+      "expected": "The topic matches the page the visitor was reading",
+      "observed": "Custom software → Custom software",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-099",
+      "area": "Conversion",
+      "task": "Request a call from /services/ai-implementation",
+      "expected": "The topic matches the page the visitor was reading",
+      "observed": "AI implementation → AI implementation",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-100",
+      "area": "Conversion",
+      "task": "Request a call from /services/systems-integration",
+      "expected": "The topic matches the page the visitor was reading",
+      "observed": "Systems integration → Systems integration",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-101",
+      "area": "Conversion",
+      "task": "Request a call from /industries/logistics",
+      "expected": "The topic matches the page the visitor was reading",
+      "observed": "Logistics & distribution → Logistics & distribution",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-102",
+      "area": "Conversion",
+      "task": "Request a call from /industries/field-services",
+      "expected": "The topic matches the page the visitor was reading",
+      "observed": "Field services → Field services",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-103",
+      "area": "Conversion",
+      "task": "Request a call from /industries/professional-services",
+      "expected": "The topic matches the page the visitor was reading",
+      "observed": "Professional services → Professional services",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-104",
+      "area": "Demo",
+      "task": "Try an example without handing over business information",
+      "expected": "From homepage to demo in one click, with fictional records clearly identified",
+      "observed": "Checked homepage entry, disclosure and access",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-105",
+      "area": "Demo",
+      "task": "Open a shared delivery docket example",
+      "expected": "Correct tab and document on a small screen",
+      "observed": "Proof of delivery",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-106",
+      "area": "Demo",
+      "task": "Delivery docket · identify the problem",
+      "expected": "A specific issue and two choices are keyboard reachable. No automatic decision.",
+      "observed": "Two packs short",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-107",
+      "area": "Demo",
+      "task": "Delivery docket · defer to a colleague",
+      "expected": "Holding the item leaves the sample intact",
+      "observed": "Accounts holds the full €540 until dispatch confirms that the last two packs have arrived.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-108",
+      "area": "Demo",
+      "task": "Delivery docket · preview the correction",
+      "expected": "Reviewable draft shows €450 and €90",
+      "observed": "CORK / IE CK–1042 Draft invoice Harbour Building Supplies Order PO–4826 Delivered 10 × €45 Subtotal ex VAT €450 Still to deliver 2 packs · €90 FOR APPROVAL",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-109",
+      "area": "Responsive layout",
+      "task": "Delivery docket · read the draft on a phone",
+      "expected": "Draft does not widen the page",
+      "observed": "390px on a 390px viewport",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-110",
+      "area": "Demo",
+      "task": "Delivery docket · restart the example",
+      "expected": "Original sample and first step return",
+      "observed": "What should go on the invoice?",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-111",
+      "area": "Demo",
+      "task": "Open a shared job sheet example",
+      "expected": "Correct tab and document on a small screen",
+      "observed": "Service report",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-112",
+      "area": "Demo",
+      "task": "Job sheet · identify the problem",
+      "expected": "A specific issue and two choices are keyboard reachable. No automatic decision.",
+      "observed": "Call-out already paid",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-113",
+      "area": "Demo",
+      "task": "Job sheet · defer to a colleague",
+      "expected": "Holding the item leaves the sample intact",
+      "observed": "The office receives the job number and the payment reference together. The bill stays on hold while they check.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-114",
+      "area": "Demo",
+      "task": "Job sheet · preview the correction",
+      "expected": "Reviewable draft shows €155 and €80",
+      "observed": "GALWAY / IE GY–0225 Draft bill Claddagh Court Job J–225 Labour and parts €155 Call-out €80 paid Balance ex VAT €155 FOR APPROVAL",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-115",
+      "area": "Responsive layout",
+      "task": "Job sheet · read the draft on a phone",
+      "expected": "Draft does not widen the page",
+      "observed": "390px on a 390px viewport",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-116",
+      "area": "Demo",
+      "task": "Job sheet · restart the example",
+      "expected": "Original sample and first step return",
+      "observed": "Was that call-out billed twice?",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-117",
+      "area": "Demo",
+      "task": "Open a shared order email example",
+      "expected": "Correct tab and document on a small screen",
+      "observed": "Customer email",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-118",
+      "area": "Demo",
+      "task": "Order email · identify the problem",
+      "expected": "A specific issue and two choices are keyboard reachable. No automatic decision.",
+      "observed": "The pack size is missing",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-119",
+      "area": "Demo",
+      "task": "Order email · defer to a colleague",
+      "expected": "Holding the item leaves the sample intact",
+      "observed": "The sales desk gets a reminder to ring Orla before Thursday. Nothing goes on the picking list.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-120",
+      "area": "Demo",
+      "task": "Order email · preview the correction",
+      "expected": "Reviewable draft shows €108 and €432",
+      "observed": "DUBLIN / IE DL–0239 Draft reply Canal Street Café To Orla Subject Thursday delivery Hi Orla, for Thursday would you like six boxes of decaf (€108) or six cases (€432), before VAT? We’ll confirm the order once we hear back. Thanks. FOR ",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-121",
+      "area": "Responsive layout",
+      "task": "Order email · read the draft on a phone",
+      "expected": "Draft does not widen the page",
+      "observed": "390px on a 390px viewport",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-122",
+      "area": "Demo",
+      "task": "Order email · restart the example",
+      "expected": "Original sample and first step return",
+      "observed": "Is that six boxes or six cases?",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-123",
+      "area": "Demo",
+      "task": "Change task while checking another job",
+      "expected": "A new task clears the previous decision",
+      "observed": "What should go on the invoice?",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-124",
+      "area": "Recovery",
+      "task": "Follow an outdated example link",
+      "expected": "A working sample loads as fallback",
+      "observed": "Proof of delivery",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-125",
+      "area": "Commercial assumptions",
+      "task": "Check the base case independently",
+      "expected": "60 × 4 × 46 ÷ 60 = 184 hours, €5,520 gross, €720 annual fee, €4,800 net, €2,850 after setup and 4.9 months",
+      "observed": "['€5,520', '€720', '€4,800', '€2,850', '4.9 months']",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-126",
+      "area": "Commercial assumptions",
+      "task": "Inspect the calculation before relying on it",
+      "expected": "Working, software cost and VAT exclusions are explained",
+      "observed": "how we work it out jobs per week × minutes saved × working weeks ÷ 60 gives annual hours saved. we multiply by the cost per hour and subtract 12 months of software fees. we divide the starting price for ta",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-127",
+      "area": "Commercial assumptions",
+      "task": "Try a project that saves no time",
+      "expected": "Negative value yields no payback",
+      "observed": "['€0', '€720', '-€720', '-€2,670', 'No payback']",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-128",
+      "area": "Commercial assumptions",
+      "task": "Try ongoing fees equal to the full annual benefit",
+      "expected": "Zero annual net value yields no payback",
+      "observed": "['€5,520', '€5,520', '€0', '-€1,950', 'No payback']",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-129",
+      "area": "Calculator validation",
+      "task": "Enter 0 for Jobs a week",
+      "expected": "Field flagged and incomplete payback result hidden",
+      "observed": "Please check the highlighted figures.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-130",
+      "area": "Calculator validation",
+      "task": "Enter 1.2 for Minutes saved per job",
+      "expected": "Field flagged and incomplete payback result hidden",
+      "observed": "Please check the highlighted figures.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-131",
+      "area": "Calculator validation",
+      "task": "Enter -1 for Cost of an hour (€)",
+      "expected": "Field flagged and incomplete payback result hidden",
+      "observed": "Please check the highlighted figures.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-132",
+      "area": "Calculator validation",
+      "task": "Enter 53 for Working weeks a year",
+      "expected": "Field flagged and incomplete payback result hidden",
+      "observed": "Please check the highlighted figures.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-133",
+      "area": "Calculator validation",
+      "task": "Enter an empty value for Monthly software cost (€)",
+      "expected": "Field flagged and incomplete payback result hidden",
+      "observed": "Please check the highlighted figures.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-134",
+      "area": "Commercial assumptions",
+      "task": "Enter a second, lower-volume business case",
+      "expected": "60 hours × €20 less €120 costs = €1,080, −€870 after setup and 21.7 months",
+      "observed": "['€1,200', '€120', '€1,080', '-€870', '21.7 months']",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-135",
+      "area": "Privacy",
+      "task": "Use private cost figures without submitting them",
+      "expected": "No API request, storage or address-bar parameters",
+      "observed": "Observed 0 API requests while editing",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-136",
+      "area": "Retention",
+      "task": "Prepare an estimate for a colleague",
+      "expected": "Print control invokes the browser print command",
+      "observed": "Intercepted print request. Physical printing is outside the test.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-137",
+      "area": "Recovery",
+      "task": "Return to the worked assumptions",
+      "expected": "All five sample values restored",
+      "observed": "['60', '4', '30', '46', '60']",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-138",
+      "area": "Conversion",
+      "task": "Discuss an estimate without another explanation",
+      "expected": "Enquiry opens with the automation topic selected and no monetary inputs in the URL",
+      "observed": "service=Task%20automation",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-139",
+      "area": "Editorial",
+      "task": "Discover articles on the home page",
+      "expected": "At least one story links directly into the blog",
+      "observed": "3 stories featured",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-140",
+      "area": "Editorial",
+      "task": "Search for a familiar term with mixed case and spaces",
+      "expected": "Only matching articles remain and the count is announced",
+      "observed": "1 matching article",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-141",
+      "area": "Recovery",
+      "task": "Search for a topic with no article yet",
+      "expected": "Empty state with a clear way to recover",
+      "observed": "No matching articles Show all articles",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-142",
+      "area": "Recovery",
+      "task": "Restore the entire collection",
+      "expected": "Clear the search and restore all initial results",
+      "observed": "5 results",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-143",
+      "area": "Editorial",
+      "task": "Search by subject instead of article title",
+      "expected": "An inbox safety article is discoverable by category",
+      "observed": "1 matching article",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-144",
+      "area": "Retention",
+      "task": "Follow the RSS feed with a reader",
+      "expected": "Valid XML includes the same live links and order as the website",
+      "observed": "5 entries · en-IE",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-145",
+      "area": "Editorial trust",
+      "task": "Check authorship and source attribution for /blog/ai-delivery-dockets",
+      "expected": "Visible publication date, publisher, reading time and named HTTPS references",
+      "observed": "PAPERWORK 17 December 2026 By Foldline · 2 min read · 1 linked references",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-146",
+      "area": "Editorial usefulness",
+      "task": "Use the advice in /blog/ai-delivery-dockets",
+      "expected": "At least two sections, 150 words, an action to try and a link into the demo",
+      "observed": "3 sections · 313 words including supporting text",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-147",
+      "area": "Retention",
+      "task": "Find another story from /blog/ai-delivery-dockets",
+      "expected": "Next article continues through the collection and wraps to the newest article",
+      "observed": "/blog/ai-inbox-permissions",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-148",
+      "area": "Editorial trust",
+      "task": "Check authorship and source attribution for /blog/ai-inbox-permissions",
+      "expected": "Visible publication date, publisher, reading time and named HTTPS references",
+      "observed": "DATA PROTECTION 17 December 2026 By Foldline · 2 min read · 2 linked references",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-149",
+      "area": "Editorial usefulness",
+      "task": "Use the advice in /blog/ai-inbox-permissions",
+      "expected": "At least two sections, 150 words, an action to try and a link into the demo",
+      "observed": "3 sections · 326 words including supporting text",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-150",
+      "area": "Retention",
+      "task": "Find another story from /blog/ai-inbox-permissions",
+      "expected": "Next article continues through the collection and wraps to the newest article",
+      "observed": "/blog/irish-business-ai",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-151",
+      "area": "Editorial trust",
+      "task": "Check authorship and source attribution for /blog/irish-business-ai",
+      "expected": "Visible publication date, publisher, reading time and named HTTPS references",
+      "observed": "IRISH BUSINESS 17 December 2026 By Foldline · 2 min read · 2 linked references",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-152",
+      "area": "Editorial usefulness",
+      "task": "Use the advice in /blog/irish-business-ai",
+      "expected": "At least two sections, 150 words, an action to try and a link into the demo",
+      "observed": "3 sections · 317 words including supporting text",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-153",
+      "area": "Retention",
+      "task": "Find another story from /blog/irish-business-ai",
+      "expected": "Next article continues through the collection and wraps to the newest article",
+      "observed": "/blog/test-an-ai-agent",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-154",
+      "area": "Editorial trust",
+      "task": "Check authorship and source attribution for /blog/test-an-ai-agent",
+      "expected": "Visible publication date, publisher, reading time and named HTTPS references",
+      "observed": "TESTING AI 17 December 2026 By Foldline · 2 min read · 1 linked references",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-155",
+      "area": "Editorial usefulness",
+      "task": "Use the advice in /blog/test-an-ai-agent",
+      "expected": "At least two sections, 150 words, an action to try and a link into the demo",
+      "observed": "3 sections · 298 words including supporting text",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-156",
+      "area": "Retention",
+      "task": "Find another story from /blog/test-an-ai-agent",
+      "expected": "Next article continues through the collection and wraps to the newest article",
+      "observed": "/blog/time-saved-by-ai",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-157",
+      "area": "Editorial trust",
+      "task": "Check authorship and source attribution for /blog/time-saved-by-ai",
+      "expected": "Visible publication date, publisher, reading time and named HTTPS references",
+      "observed": "COSTS 17 December 2026 By Foldline · 2 min read · 2 linked references",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-158",
+      "area": "Editorial usefulness",
+      "task": "Use the advice in /blog/time-saved-by-ai",
+      "expected": "At least two sections, 150 words, an action to try and a link into the demo",
+      "observed": "3 sections · 327 words including supporting text",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-159",
+      "area": "Retention",
+      "task": "Find another story from /blog/time-saved-by-ai",
+      "expected": "Next article continues through the collection and wraps to the newest article",
+      "observed": "/blog/ai-delivery-dockets",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-160",
+      "area": "Recovery",
+      "task": "Share an article with clipboard access disabled",
+      "expected": "A selectable article URL appears",
+      "observed": "Checked read-only URL fallback",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-161",
+      "area": "Conversion",
+      "task": "Continue from an article to a conversation",
+      "expected": "The story offers a direct route to the contact form",
+      "observed": "Checked article call to action",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-162",
+      "area": "Enquiry",
+      "task": "Ask a question before agreeing a budget or phone call",
+      "expected": "Only name, email, message and consent required",
+      "observed": "consent, email, message, name",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-163",
+      "area": "Enquiry",
+      "task": "Choose what else to disclose",
+      "expected": "Budget and phone are hidden at first and consent is unticked",
+      "observed": "Initial form state inspected",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-164",
+      "area": "Trust",
+      "task": "Know how a reply will arrive before submitting",
+      "expected": "Private link instructions, automatic email limitation, sensitive detail warning and privacy link",
+      "observed": "Privacy notice and surrounding copy checked",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-165",
+      "area": "Recovery",
+      "task": "Submit an empty form",
+      "expected": "All four errors have programmatic hints and focus moves to the first",
+      "observed": "4 described errors · focused name",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-166",
+      "area": "Recovery",
+      "task": "Correct an invalid email",
+      "expected": "Email receives focus and the typed question remains available",
+      "observed": "Focused email",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-167",
+      "area": "Privacy",
+      "task": "Withhold consent",
+      "expected": "There is a specific consent validation message",
+      "observed": "Focused consent",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-168",
+      "area": "Recovery",
+      "task": "Correct a hidden optional field",
+      "expected": "Invalid telephone is revealed and focused even after closing the optional section",
+      "observed": "Focused phone",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-169",
+      "area": "Retention",
+      "task": "Change an enquiry to a call mid-draft",
+      "expected": "Name, business, email and message survive. Consent is requested again.",
+      "observed": "Checked four draft fields and consent",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-170",
+      "area": "Retention",
+      "task": "Switch back to a written question",
+      "expected": "Message and accented Irish name still present, telephone optional again",
+      "observed": "Checked retained draft and telephone requirement",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-171",
+      "area": "Privacy",
+      "task": "Check the draft stays off the address bar and browser storage",
+      "expected": "No contact data in query, browser history state or persistent storage",
+      "observed": "Checked URL, history state and storage",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-172",
+      "area": "Privacy",
+      "task": "Reload the enquiry on a shared device",
+      "expected": "No in-app saved draft returns after a fresh load",
+      "observed": "Checked name and message after reload",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-173",
+      "area": "Booking",
+      "task": "Know what to expect before selecting a day",
+      "expected": "Free, 30 minutes, by phone and no obligation",
+      "observed": "free consultation book a call. we’ll ring you at the time you choose. describe one job, the tools you use and where it gets stuck. we’ll check whether a setting in your existing software could fix it. there’s no obligation to buy. 30 minutes phone call prefer to send a message?",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-174",
+      "area": "Booking",
+      "task": "Book from another time zone",
+      "expected": "Irish time on the page even with the browser set to Los Angeles",
+      "observed": "Monday 4 January 2027 · 09:00 to 16:30",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-175",
+      "area": "Booking",
+      "task": "Choose a time around lunch",
+      "expected": "Thirty-minute start times outside the lunch hour",
+      "observed": "09:00, 09:30, 10:00, 10:30, 11:00, 11:30, 12:00, 12:30, 14:00, 14:30, 15:00, 15:30, 16:00, 16:30",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-176",
+      "area": "Booking",
+      "task": "Page through all forthcoming dates",
+      "expected": "Dates have full accessible names and never repeat. No weekend is offered.",
+      "observed": "3 groups · 15 dates",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-177",
+      "area": "Booking",
+      "task": "Return to the first available date",
+      "expected": "Earlier navigation stops at the original date",
+      "observed": "Monday 4 January 2027",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-178",
+      "area": "Booking",
+      "task": "Confirm which slot was chosen before supplying details",
+      "expected": "Chosen date, appointment time, timezone and step number appear in step two",
+      "observed": "Tuesday 5 January 2027 · 14:00 (Irish time) Change time",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-179",
+      "area": "Booking",
+      "task": "Try to book without a call-back number",
+      "expected": "Telephone field required and focused",
+      "observed": "Focused phone",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-180",
+      "area": "Recovery",
+      "task": "Review the appointment date before confirming",
+      "expected": "Time picker reopens at the selected day",
+      "observed": "Tuesday 5 January 2027",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-181",
+      "area": "Recovery",
+      "task": "Change a call time without retyping details",
+      "expected": "New time and existing phone number retained",
+      "observed": "Tuesday 5 January 2027 · 15:00 (Irish time) Change time",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-182",
+      "area": "Recovery",
+      "task": "Another business books the same time first",
+      "expected": "Simulated HTTP 409 leads back to time selection and preserves the draft",
+      "observed": "This time is taken. Your details are still here.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-183",
+      "area": "Responsive layout",
+      "task": "Complete step two on a 320px phone",
+      "expected": "No horizontal page overflow while editing a booking",
+      "observed": "Checked 320px form",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-184",
+      "area": "Recovery",
+      "task": "Find another route when the diary is full",
+      "expected": "A message link appears instead of an empty calendar",
+      "observed": "Send us a message instead.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-185",
+      "area": "Recovery",
+      "task": "Reload a calendar after a temporary outage",
+      "expected": "A retry displays available times after HTTP 503",
+      "observed": "14 start times",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-186",
+      "area": "Recovery",
+      "task": "Lose the response after a message reaches the server",
+      "expected": "On-screen recovery guidance and unchanged message",
+      "observed": "Loss after a real local database write",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-187",
+      "area": "Reliability",
+      "task": "Retry an identical message after a lost response",
+      "expected": "Browser reuses the request key and receives the original enquiry number",
+      "observed": "Original #1 · retry ENQUIRY #1",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-188",
+      "area": "Trust",
+      "task": "Receive a private reply link",
+      "expected": "Receipt explains possession risk, lack of email and how to continue",
+      "observed": "Checked link and receipt copy",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-189",
+      "area": "Retention",
+      "task": "Return to the conversation after refresh",
+      "expected": "Original message appears on the private page",
+      "observed": "Checked client message after receipt reload",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-190",
+      "area": "Trust",
+      "task": "Check how an enquiry will be handled",
+      "expected": "Personal data handling, retention, rights and Irish regulator are explained",
+      "observed": "Reviewed key notice terms. Legal approval is separate.",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-191",
+      "area": "Trust",
+      "task": "Inspect the footer before business details are supplied",
+      "expected": "Unfilled telephone, email and VAT values do not produce invented contact links or placeholders",
+      "observed": "Checked initial footer values",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-192",
+      "area": "Privacy",
+      "task": "Check search indexing of /admin",
+      "expected": "Private workspace excluded from search results. No caching.",
+      "observed": "noindex, nofollow",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-193",
+      "area": "Privacy",
+      "task": "Check search indexing of /client",
+      "expected": "Private workspace excluded from search results. No caching.",
+      "observed": "noindex, nofollow",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-194",
+      "area": "Privacy",
+      "task": "Open the client area without a saved link",
+      "expected": "Instructions for retrieving the link, no client details",
+      "observed": "Use your private link",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-195",
+      "area": "Privacy",
+      "task": "Open an incorrect conversation link",
+      "expected": "Access fails without showing any private message",
+      "observed": "Could not open this conversation This link is invalid or has been replaced. Refresh",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-196",
+      "area": "Trust",
+      "task": "Reach a published telephone number and email on mobile",
+      "expected": "Public contact page links to the team details exactly",
+      "observed": "Checked clickable mail and telephone targets with synthetic details",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-197",
+      "area": "Trust",
+      "task": "Identify the business on the privacy notice and footer",
+      "expected": "Example entity, registration number, address and VAT number appear in both places",
+      "observed": "Checked four published fields in each location",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-198",
+      "area": "Price clarity",
+      "task": "Review a quote after the team updates its prices",
+      "expected": "€2,400 in pricing and calculator, with €2,400 ÷ €400 = 6 months",
+      "observed": "From €2,400 ex VAT · 6 months",
+      "status": "pass"
+    },
+    {
+      "id": "WEB-199",
+      "area": "Reliability",
+      "task": "Complete the suite without uncaught JavaScript errors",
+      "expected": "No page errors",
+      "observed": "0 page errors. ",
+      "status": "pass"
+    }
+  ]
+}

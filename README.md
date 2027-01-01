@@ -1,5 +1,7 @@
 # Foldline
 
+Read [the January 2027 release instructions](STUDIO-START.md) and [the conversion study](CONVERSION.md) first. Older release notes refer to previous archives.
+
 Foldline is a proposed Irish consultancy for AI implementation, workflow automation, integration and custom software. The name describes how separate steps in a business process can meet along a single line. The folded F appears on an illustrated docket scanner, service clipboard and order envelope. Each leads to the matching sample job.
 
 ## Freelance sales · 20 December 2026
@@ -12,7 +14,7 @@ Use **Funnel** to inspect progress and **Pitch kit** to practise a buyer scenari
 
 The homepage links three physical examples to working software simulations. The hardware is illustrative. Seven service and industry guides answer buyer questions using the live fees. Their related reading links appear while the selected articles are published. Use `src/buyers.js` to update the examples.
 
-- Under **Admin → Website → Engineering network**, confirm individual experience, availability and consent before using an employer name. The initial text reflects the founder’s description of prospective contributors. Clear any unsupported field. Clearing all four removes the strip and the employer paragraph. The optional project lead appears on `/about#team` once both name and bio are filled. Treat these fields as public.
+- Under **Admin → Website → Engineering network**, confirm individual experience, availability and consent before using an employer name. Fresh installations leave employer fields blank. Clear any unsupported field. Clearing all four removes the strip and the employer paragraph. The optional project lead appears on `/about#team` once both name and bio are filled. Treat these fields as public.
 - See [Search and launch checks](SEARCH.md) before going live. Keep the staging switch off. The production server can publish canonical URLs, sharing cards and structured data with the real business origin. The public search policy allows Googlebot and OAI-SearchBot and excludes GPTBot separately. Approval by a search service and search positions cannot be predicted.
 - [Security record](SECURITY.md) covers the test evidence in the ZIP. Earlier release evidence and the original usability workbook are preserved. [Mobile screenshot](evidence/brand/home390.png) · [About](evidence/brand/about.png) · [Pricing example](evidence/brand/example.png) · [Blog](evidence/brand/blog.png)
 

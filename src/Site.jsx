@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import xero from 'simple-icons/icons/xero.svg?inline'
 import shopify from 'simple-icons/icons/shopify.svg?inline'
+import { Decision, PriceChoice } from './Decisions'
 import Brand from './Brand'
 import { buyers } from './buyers'
 import { services, sectors, tiers, processSteps, answerFields, networkFields } from './content'
@@ -153,8 +154,7 @@ const slides = [
     alt: 'An order for Thursday with a question about the pack size.',
   },
 ]
-function Gallery() {
-  const [index, setIndex] = useState(0)
+function Gallery({ index, setIndex }) {
   const slide = slides[index]
   const x = useRef(null)
   const step = (delta) => setIndex((n) => (n + delta + slides.length) % slides.length)
@@ -269,6 +269,7 @@ function Tools() {
   )
 }
 function Hero({ settings }) {
+  const [index, setIndex] = useState(0)
   const { headline, intro, availability } = settings
   const hasDot = headline.endsWith('.')
   return (
@@ -282,9 +283,7 @@ function Hero({ settings }) {
           <h1>
             {headline === defaults.headline ? (
               <>
-                AI &amp; software <br />
-                built for Irish <br />
-                businesses
+                Less retyping. <br /> More time for <br /> your team
               </>
             ) : hasDot ? (
               headline.slice(0, -1)
@@ -295,17 +294,32 @@ function Hero({ settings }) {
           </h1>
           <p>{intro}</p>
           <div className="actions">
-            <a className="button orange" href="/demo">
+            <a className="button orange" href={'/demo?example=' + slides[index].demo}>
               Try the demo <Play size={16} fill="currentColor" />
             </a>
             <a className="button outline" href="/book">
               Book a free call <ArrowUpRight size={18} />
             </a>
           </div>
+          <div className="micro">
+            Fictional jobs · No sign-up · <a href="/#pricing">See fees</a>
+          </div>
         </div>
-        <Gallery />
+        <Gallery index={index} setIndex={setIndex} />
       </section>
-      <Network settings={settings} />
+      <div className="terms-line">
+        <div className="wrap">
+          <a href="/book">
+            Free first call <b>30 minutes</b>
+          </a>
+          <a href="/#pricing">
+            One task from <b>{money(settings.automationPrice)} ex VAT</b>
+          </a>
+          <a href="/about#team">
+            Before you sign <b>Meet the team ↗</b>
+          </a>
+        </div>
+      </div>
     </>
   )
 }
@@ -414,6 +428,7 @@ function Pricing({ settings }) {
         The first 30-minute call is free. If you already know what you need, you can skip the paid review and
         ask for a fixed quote.
       </p>
+      <PriceChoice settings={settings} tiers={tiers} />
       <div className="plans">
         {tiers.map((t, i) => (
           <article key={t.name}>
@@ -476,13 +491,30 @@ function FAQ({ settings }) {
     </section>
   )
 }
-function NextStep() {
+function NextStep({ item, path }) {
+  const prompt =
+    {
+      'workflow-automation': 'Which details do you type twice?',
+      'custom-software': 'Who needs to see each job?',
+      'ai-implementation': 'What should always go to a person?',
+      'systems-integration': 'Which two tools need to talk?',
+      logistics: 'What holds up billing in your depot?',
+      'field-services': 'What needs checking after a visit?',
+      'professional-services': 'Where do new files stall?',
+    }[item?.slug] ||
+    {
+      '/demo': 'Try this with your own process.',
+      '/about': 'Meet the person responsible.',
+      '/managed': 'Choose one process to monitor.',
+      '/': 'Where does the paperwork pile up?',
+    }[path]
+  if (!prompt) return null
   return (
     <div className="next">
       <div className="wrap">
-        <h2>Let’s talk about your business.</h2>
+        <h2>{prompt}</h2>
         <div className="actions">
-          <CallLink dark />
+          <CallLink name={item?.name} dark />
           <a className="textlink" href="/contact">
             Send a message <MoveUpRight size={17} />
           </a>
@@ -607,52 +639,31 @@ function BuyerAnswer({ item, settings }) {
   )
 }
 function Example({ item, settings }) {
-  const parent = services.includes(item) ? 'Services' : 'Industries'
   const plan = tiers[item.tier]
   return (
     <>
-      <section className="wrap detail-hero">
-        <div>
-          <a className="textlink" href={'/#' + parent.toLowerCase()}>
-            <ArrowLeft size={17} />
-            {parent}
-          </a>
-          <h1>
-            {item.name}
-            <em>.</em>
-          </h1>
-          <p>{settings['summary-' + item.slug]}</p>
-          <div className="detail-actions">
-            <CallLink name={item.name} />
-            <a
-              className="textlink"
-              href={
-                '/demo?example=' +
-                ({
-                  'field-services': 'job',
-                  'professional-services': 'order',
-                  'ai-implementation': 'order',
-                  'custom-software': 'job',
-                  'systems-integration': 'order',
-                }[item.slug] || 'delivery')
-              }
-            >
-              Try a worked example <ArrowRight size={16} />
-            </a>
-          </div>
-        </div>
-        <img src={'/art/' + item.art + '.webp'} width="1200" height="1200" alt="" />
-      </section>
-      <section className="wrap section">
-        <Label>Example project</Label>
+      <Decision item={item} settings={settings} plan={plan} />
+      <section className={'wrap section story-steps steps-' + item.slug}>
+        <Label>{services.includes(item) ? 'How it works' : 'Day-to-day work'}</Label>
         <div className="section-grid">
           <div>
             <h2>{item.example}</h2>
+            {['custom-software', 'field-services', 'professional-services'].includes(item.slug) && (
+              <img loading="lazy" src={'/art/' + item.art + '.webp'} width="1200" height="1200" alt="" />
+            )}
           </div>
           <div className="example">
             {item.steps.map((t, i) => (
               <p key={i}>
-                <span className="mono">0{i + 1}</span>
+                <span className="mono">
+                  {{
+                    'custom-software': ['Office', 'Site', 'Return'],
+                    logistics: ['Order', 'Proof', 'Bill'],
+                    'systems-integration': ['Match', 'Check', 'Confirm'],
+                    'professional-services': ['Enquiry', 'Review', 'Accept'],
+                    'field-services': ['Plan', 'Visit', 'Sign off'],
+                  }[item.slug]?.[i] || '0' + (i + 1)}
+                </span>
                 {t}
               </p>
             ))}
@@ -665,6 +676,7 @@ function Example({ item, settings }) {
           </div>
         </div>
       </section>
+      {item.slug === 'systems-integration' && <Tools />}
       <BuyerAnswer item={item} settings={settings} />
     </>
   )
@@ -818,10 +830,10 @@ export function PublicSite({ path, search, settings: s }) {
             <Hero settings={s} />
             <DemoIntro />
             <Services settings={s} />
-            <Tools />
+            <Pricing settings={s} />
             <Industries settings={s} />
             <Process />
-            <Pricing settings={s} />
+            <Network settings={s} />
             <FAQ settings={s} />
             <Journal posts={posts} />
           </>
@@ -847,7 +859,7 @@ export function PublicSite({ path, search, settings: s }) {
             <a href="/">Return home</a>
           </div>
         )}
-        {!contact && path !== '/privacy' && <NextStep />}
+        {!contact && path !== '/privacy' && <NextStep item={item} path={path} />}
       </main>
       <Footer settings={s} />
     </div>

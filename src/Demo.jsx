@@ -184,8 +184,8 @@ export function Calculator({ fee }) {
         Would it pay for itself<em>?</em>
       </h2>
       <p className="calc-intro">
-        Try your own figures. Count only minutes you could save after checking the work. These sample
-        figures are for illustration. Your entries stay on this page.
+        Try your own figures. Count only minutes you could save after checking the work. These sample figures
+        are for illustration. Your entries stay on this page.
       </p>
       <div className="calc-grid">
         <div className="calc-inputs">
@@ -236,6 +236,10 @@ export function Calculator({ fee }) {
                     <dd>{currency(net)}</dd>
                   </div>
                   <div>
+                    <dt>First year after set-up</dt>
+                    <dd>{currency(net - Number(fee))}</dd>
+                  </div>
+                  <div>
                     <dt>Estimated payback</dt>
                     <dd>
                       {months === null
@@ -249,7 +253,9 @@ export function Calculator({ fee }) {
                 <p className="fine">
                   {!months
                     ? 'The running cost would use up the value of the time saved. Check what your existing tools can do first.'
-                    : 'Time saved only pays for the work if you can put those hours to use or reduce costs. This is an estimate, not a cash saving.'}
+                    : net < Number(fee)
+                      ? 'The first year falls short of the starting fee. Check simpler options first and allow for staff training.'
+                      : 'Time saved only pays for the work if you can put those hours to use or reduce costs. This is an estimate, not a cash saving.'}
                 </p>
               </>
             )}
@@ -259,10 +265,10 @@ export function Calculator({ fee }) {
       <details>
         <summary>How we work it out</summary>
         <p>
-          Jobs per week × minutes saved × working weeks ÷ 60 gives annual hours saved. We multiply by the
-          cost per hour and subtract 12 months of software fees. We divide the starting price for task
-          automation by the remaining monthly value to estimate payback. It excludes VAT, any separate
-          review, extra work and financing costs.
+          Jobs per week × minutes saved × working weeks ÷ 60 gives annual hours saved. We multiply by the cost
+          per hour and subtract 12 months of software fees. We divide the starting price for task automation
+          by the remaining monthly value to estimate payback. It excludes VAT, any separate review, extra work
+          and financing costs.
         </p>
       </details>
       <div className="actions">
@@ -308,15 +314,16 @@ export function Demo({ settings, search }) {
             Estimate your savings <ArrowDown size={16} />
           </a>
         </div>
-        <p>
-          Pick a fictional job and decide what happens next. This is a simulation. Nothing is sent.
-        </p>
+        <p>Pick a fictional job and decide what happens next. This is a simulation. Nothing is sent.</p>
         <div className="lab-tabs" role="group" aria-label="Sample job">
           {Object.entries(examples).map(([id, e]) => (
             <button
               key={id}
               aria-pressed={kind === id}
               onClick={() => {
+                const nextURL = new URL(window.location.href)
+                nextURL.searchParams.set('example', id)
+                history.replaceState(null, '', nextURL)
                 pick(id)
                 set('source')
               }}
@@ -336,13 +343,7 @@ export function Demo({ settings, search }) {
             </div>
             {check ? <TriangleAlert size={27} /> : !start ? <FileCheck2 size={27} /> : null}
             <h2>
-              {start
-                ? item.title
-                : check
-                  ? item.risk
-                  : worked
-                    ? 'Ready for review.'
-                    : 'On hold for a check.'}
+              {start ? item.title : check ? item.risk : worked ? 'Ready for review.' : 'On hold for a check.'}
             </h2>
             <p>{start ? item.start : check ? item.desc : worked ? item.complete : item.held}</p>
             {worked && item.body && <p className="mobile-reply">{item.body}</p>}
@@ -380,9 +381,25 @@ export function Demo({ settings, search }) {
             )}
           </div>
         </div>
+        {!start && !check && (
+          <div className="bridge">
+            <strong>
+              {worked ? 'Who would approve this in your office?' : 'Who should resolve a hold?'}
+            </strong>
+            <a
+              className="textlink"
+              href={
+                '/contact?service=' +
+                encodeURIComponent(kind === 'job' ? 'Custom software' : 'Task automation')
+              }
+            >
+              Ask about this job <ArrowRight size={16} />
+            </a>
+          </div>
+        )}
         <p className="lab-note">
-          In a real set-up, AI can help read an email or a photo of a docket. Simple rules check the
-          figures. Your team decides what goes out.
+          In a real set-up, AI can help read an email or a photo of a docket. Simple rules check the figures.
+          Your team decides what goes out.
         </p>
       </section>
       <Calculator fee={settings.automationPrice} />
